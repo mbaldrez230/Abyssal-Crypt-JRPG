@@ -1,0 +1,1480 @@
+The previous message hit the response length limit right before the closing
+</script></body></html>, leaving the script incomplete.
+
+Here is the complete, compacted, fully untruncated index.html containing every
+feature (Difficulty 1–10, JSON Save Import/Export, Mouse Exploration, Held
+Weapons, 5/3-Tile Long-Range Exploration Attacks, Class Combat Animations &
+Skill FX, Charged Skills, 11 Story Dungeons from City to Heaven, Puzzles, and 11
+Unlockable Duel Heroes):
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chronicles of the Abyssal Crypt — JRPG Roguelike</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
+<style>
+:root{--bg-deep:#0b0a10;--border-gold:#d4a64a;--border-dim:#464066;--text-main:#f1eadc;--text-muted:#a39cb8;--hp-red:#e04858;--hp-green:#42c97a;--charge-cyan:#3ec6ff;--xp-purple:#a86bff;--gold:#ffd452;--common:#cfd4dc;--uncommon:#59e388;--rare:#4da6ff;--epic:#c76bff;--legendary:#ff9d3b;--font-pixel:'Press Start 2P',monospace;--font-ui:'Silkscreen',monospace;--font-body:'VT323',monospace}
+*{box-sizing:border-box;user-select:none}
+html,body{margin:0;padding:0;width:100%;height:100%;background:radial-gradient(circle at top,#1b172e 0%,#09080f 75%);color:var(--text-main);font-family:var(--font-ui);overflow:hidden}
+button{font-family:var(--font-ui);cursor:pointer;border:2px solid var(--border-dim);background:linear-gradient(180deg,#2b2744 0%,#1a172b 100%);color:var(--text-main);padding:8px 13px;border-radius:4px;transition:transform .08s,border-color .15s,filter .15s}
+button:hover:not(:disabled){border-color:var(--border-gold);filter:brightness(1.15);transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.42;cursor:not-allowed}
+button.primary{border-color:var(--border-gold);background:linear-gradient(180deg,#694d1e 0%,#3d2c10 100%);color:#fff3d1}
+button.danger{border-color:#a83c49;background:linear-gradient(180deg,#541d26 0%,#2f1016 100%)}
+button.cyan{border-color:#3698c7;background:linear-gradient(180deg,#1b4d69 0%,#102d3f 100%)}
+.jrpg-box{background:linear-gradient(180deg,rgba(28,25,45,.96) 0%,rgba(16,14,26,.98) 100%);border:3px solid var(--border-gold);box-shadow:0 0 0 2px #0b0a10,0 10px 30px rgba(0,0,0,.7),inset 0 0 18px rgba(212,166,74,.08);border-radius:6px}
+.screen{position:absolute;inset:0;width:100%;height:100%;display:none;flex-direction:column}
+.screen.active{display:flex}
+#title-screen{padding:16px;align-items:center;justify-content:center;gap:12px;overflow-y:auto}
+.title-banner{text-align:center}
+.title-banner h1{font-family:var(--font-pixel);font-size:clamp(15px,2.3vw,25px);color:var(--gold);text-shadow:0 4px 0 #4d340d,0 0 18px rgba(255,212,82,.35);margin:0 0 6px;line-height:1.35}
+.title-banner p{margin:0;font-family:var(--font-body);font-size:21px;color:var(--text-muted)}
+.title-layout{display:grid;grid-template-columns:430px 340px;gap:16px;max-width:100%;align-items:stretch}
+@media(max-width:840px){.title-layout{grid-template-columns:1fr;width:100%;max-width:460px}}
+.profile-card{padding:15px;display:flex;flex-direction:column;gap:10px}
+.profile-top{display:flex;gap:12px;align-items:center}
+.sprite-frame{width:92px;height:92px;background:radial-gradient(circle,#2a2545 0%,#12101d 80%);border:2px solid var(--border-dim);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sprite-frame canvas{image-rendering:pixelated}
+.profile-meta h2{margin:0 0 4px;font-size:17px;color:var(--gold);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.badge{display:inline-block;font-size:10px;padding:2px 6px;border-radius:3px;border:1px solid currentColor;text-transform:uppercase}
+.badge-melee{color:#ff766b;background:rgba(255,118,107,.12)}.badge-ranged{color:#69e88c;background:rgba(105,232,140,.12)}.badge-magic{color:#6ec4ff;background:rgba(110,196,255,.12)}.badge-luck{color:#ffd452;background:rgba(255,212,82,.14)}.badge-physical{color:#ff9c7a}.badge-elemental{color:#7cd4ff}
+.bar-wrap{display:flex;flex-direction:column;gap:3px;font-size:12px}
+.bar-row{display:flex;justify-content:space-between;color:var(--text-muted)}
+.bar-track{height:11px;background:#0c0b13;border:1px solid var(--border-dim);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;transition:width .25s}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(10,9,17,.55);padding:7px;border-radius:4px;border:1px solid var(--border-dim);text-align:center}
+.stat-pill span{display:block;font-size:10px;color:var(--text-muted)}.stat-pill strong{font-size:15px}
+.derived-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11px;color:var(--text-muted)}
+.derived-grid div{background:rgba(255,255,255,.03);padding:5px 7px;border-radius:3px}.derived-grid b{color:var(--text-main)}
+.passive-box{background:rgba(212,166,74,.08);border:1px solid rgba(212,166,74,.35);border-radius:4px;padding:7px 10px;font-size:12px}
+.passive-box .label{color:var(--gold);font-size:11px;margin-bottom:2px}.passive-box .desc{font-family:var(--font-body);font-size:18px;color:var(--text-main);line-height:1.15}
+.equip-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px}
+.equip-slot-mini{background:rgba(10,9,17,.6);border:1px solid var(--border-dim);padding:6px 8px;border-radius:4px}
+.equip-slot-mini small{display:block;color:var(--text-muted);font-size:10px}
+.menu-card{padding:15px;display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+.menu-buttons{display:flex;flex-direction:column;gap:8px}
+.menu-buttons button{padding:10px 12px;text-align:left;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.menu-buttons button span.sub{font-size:10px;color:var(--text-muted)}
+.diff-box{background:rgba(10,9,17,.65);border:1px solid var(--border-dim);border-radius:5px;padding:8px 10px}
+.diff-box input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer}
+.footer-utils{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-top:1px solid var(--border-dim);padding-top:8px}
+.footer-utils button{font-size:11px;padding:6px 8px}
+#explore-screen{position:absolute;inset:0;width:100%;height:100%;background:#07060b;overflow:hidden}
+#explore-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;cursor:crosshair}
+.hud-top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:10px;flex-wrap:wrap;z-index:2}
+.hud-panel{pointer-events:auto;padding:10px 12px;min-width:255px}
+.hud-actions{pointer-events:auto;display:flex;gap:8px;flex-wrap:wrap}
+.hud-bottom{position:absolute;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;z-index:2;gap:10px}
+.dpad{pointer-events:auto;display:grid;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px);gap:4px;opacity:.86}
+.dpad button{padding:0;font-size:15px;display:flex;align-items:center;justify-content:center}
+.explore-log{pointer-events:auto;max-width:480px;padding:8px 12px;font-family:var(--font-body);font-size:19px;line-height:1.2}
+#combat-screen{padding:12px;gap:10px;background:radial-gradient(circle at 50% 30%,#241b38 0%,#09080f 85%)}
+.combat-stage-wrap{flex:1;min-height:220px;position:relative;overflow:hidden}
+#combat-canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.combat-hud-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.combatant-box{padding:10px 12px}
+.combat-bottom{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;min-height:205px;max-height:240px}
+@media(max-width:820px){.combat-bottom{grid-template-columns:1fr;max-height:none}}
+.combat-controls{padding:10px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.combat-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.combat-tabs button{font-size:12px;padding:6px 10px}
+.combat-tabs button.tab-active{border-color:var(--gold);color:var(--gold);background:#2d2647}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:8px;overflow-y:auto;padding-right:4px;flex:1}
+.skill-btn{text-align:left;padding:8px 10px;display:flex;flex-direction:column;gap:3px}
+.skill-btn .s-head{display:flex;justify-content:space-between;font-size:12px;font-weight:bold}
+.skill-btn .s-desc{font-family:var(--font-body);font-size:16px;color:var(--text-muted);line-height:1.1}
+.combat-log-box{padding:10px 12px;display:flex;flex-direction:column;overflow:hidden}
+.combat-log-box h4{margin:0 0 6px;font-size:12px;color:var(--gold)}
+.combat-log-list{flex:1;overflow-y:auto;font-family:var(--font-body);font-size:18px;line-height:1.25;display:flex;flex-direction:column;gap:4px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(5,4,10,.84);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+.modal-backdrop.open{display:flex}
+.modal-card{width:min(880px,100%);max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-card.wide{width:min(1080px,100%)}.modal-card.narrow{width:min(560px,100%)}
+.modal-head{padding:12px 16px;border-bottom:2px solid var(--border-dim);display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(12,10,20,.65)}
+.modal-head h3{margin:0;font-size:15px;color:var(--gold)}
+.modal-body{padding:16px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:12px}
+.modal-foot{padding:12px 16px;border-top:2px solid var(--border-dim);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;background:rgba(12,10,20,.65)}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.card{background:rgba(11,10,18,.75);border:2px solid var(--border-dim);border-radius:5px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.card.selected{border-color:var(--gold);box-shadow:0 0 14px rgba(255,212,82,.25);background:rgba(54,44,22,.4)}
+.item-common{color:var(--common);border-color:#5b6170}.item-uncommon{color:var(--uncommon);border-color:#2f8a52}.item-rare{color:var(--rare);border-color:#2d6ca8}.item-epic{color:var(--epic);border-color:#7b3ba8}.item-legendary{color:var(--legendary);border-color:#b56822}
+.body-text{font-family:var(--font-body);font-size:19px;line-height:1.25;color:var(--text-muted)}
+.stat-alloc-row{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(11,10,18,.7);border:1px solid var(--border-dim);border-radius:4px}
+.stat-alloc-btns{display:flex;align-items:center;gap:10px}
+.stat-alloc-btns button{width:34px;height:34px;padding:0;font-size:16px}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filter-row button{font-size:11px;padding:5px 9px}
+.filter-row button.active{border-color:var(--gold);color:var(--gold)}
+input[type=text]{background:#0c0b14;border:2px solid var(--border-dim);color:var(--text-main);font-family:var(--font-ui);font-size:15px;padding:8px 12px;border-radius:4px;width:100%}
+input[type=text]:focus{outline:none;border-color:var(--gold)}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#0e0c18}::-webkit-scrollbar-thumb{background:#3f3860;border-radius:4px}::-webkit-scrollbar-thumb:hover{background:var(--border-gold)}
+</style>
+</head>
+<body>
+
+<section id="title-screen" class="screen active">
+  <div class="title-banner">
+    <h1>CHRONICLES OF THE ABYSSAL CRYPT</h1>
+    <p>Turn-Based JRPG Roguelike &bull; 11 Realm Saga</p>
+  </div>
+  <div class="title-layout">
+    <div class="jrpg-box profile-card">
+      <div class="profile-top">
+        <div class="sprite-frame"><canvas id="title-hero-canvas" width="76" height="76"></canvas></div>
+        <div class="profile-meta" style="flex:1;">
+          <h2><span id="p-name">Hero</span><span id="p-class-badge" class="badge badge-melee">Melee</span><span id="p-luck-badge" class="badge badge-luck" style="display:none;">Fortune</span></h2>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;"><span id="p-title-role">Wanderer</span> &bull; Lv.<strong id="p-level" style="color:var(--text-main);">1</strong> &bull; <strong id="p-gold" style="color:var(--gold);">0</strong>g</div>
+          <div class="bar-wrap"><div class="bar-row"><span>XP</span><span id="p-xp-text">0 / 45</span></div><div class="bar-track"><div id="p-xp-bar" class="bar-fill" style="width:0%;background:var(--xp-purple);"></div></div></div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-pill"><span>STR</span><strong id="p-str">0</strong></div>
+        <div class="stat-pill"><span>DEX</span><strong id="p-dex">0</strong></div>
+        <div class="stat-pill"><span>INT</span><strong id="p-int">0</strong></div>
+        <div class="stat-pill"><span>LUK</span><strong id="p-luk">0</strong></div>
+      </div>
+      <div class="derived-grid">
+        <div>HP: <b id="p-hp">0/0</b></div><div>ATK: <b id="p-atk">0</b></div><div>DEF: <b id="p-def">0</b></div>
+        <div>CRIT: <b id="p-crit">0%</b></div><div>RANGE: <b id="p-range">1</b></div><div>SKILLS: <b id="p-skills-count">3</b></div>
+      </div>
+      <div class="passive-box"><div class="label" id="p-passive-name">Passive: —</div><div class="desc" id="p-passive-desc">—</div></div>
+      <div class="equip-mini">
+        <div class="equip-slot-mini"><small>WEAPON</small><span id="p-weapon">—</span></div>
+        <div class="equip-slot-mini"><small>ARMOR</small><span id="p-armor">—</span></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="btn-pending-stats" class="primary" style="display:none;flex:1;font-size:12px;">Distribute Stat Points</button>
+        <button id="btn-pending-draft" class="cyan" style="display:none;flex:1;font-size:12px;">Draft 3 Skills!</button>
+      </div>
+    </div>
+
+    <div class="jrpg-box menu-card">
+      <div class="menu-buttons">
+        <button id="btn-explore" class="primary"><span>⚔ Explore Dungeons</span><span class="sub">11 Realms &amp; Story</span></button>
+        <button id="btn-equipment"><span>🛡 Equipment &amp; Bag</span><span class="sub" id="inv-count-sub">0 items</span></button>
+        <button id="btn-characters"><span>👤 Choose Character</span><span class="sub" id="roster-sub">1 / 12 Recruited</span></button>
+        <button id="btn-store"><span>⚖ Merchant Store</span><span class="sub">Buy / Sell (50%)</span></button>
+        <button id="btn-changelog"><span>📜 Changelog &amp; Balance</span><span class="sub">Context &amp; Fixes</span></button>
+      </div>
+      <div class="diff-box">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;">
+          <span>Difficulty: <strong id="diff-val" style="color:var(--gold);">1 / 10</strong></span>
+          <span id="diff-label" style="color:var(--uncommon);">Story (1.0x)</span>
+        </div>
+        <input type="range" id="diff-slider" min="1" max="10" value="1" />
+        <div id="diff-desc" style="font-size:10px;color:var(--text-muted);">Enemies 1.0x • Loot/XP 1.0x</div>
+      </div>
+      <div class="footer-utils">
+        <button id="btn-export">💾 Export Save</button>
+        <button id="btn-import">📂 Import Save</button>
+        <button id="btn-sound">🔊 SFX: ON</button>
+        <button id="btn-new-hero" class="danger">↺ New Hero</button>
+      </div>
+      <input type="file" id="import-file" accept=".json" style="display:none;" />
+    </div>
+  </div>
+</section>
+
+<section id="explore-screen" class="screen">
+  <canvas id="explore-canvas"></canvas>
+  <div class="hud-top">
+    <div class="jrpg-box hud-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+        <strong id="e-floor-title" style="color:var(--gold);font-size:12px;">Dungeon F1</strong>
+        <span id="e-gold" style="color:var(--gold);font-size:12px;">0g</span>
+      </div>
+      <div class="bar-wrap" style="margin-bottom:4px;"><div class="bar-row"><span>HP</span><span id="e-hp-text">100/100</span></div><div class="bar-track"><div id="e-hp-bar" class="bar-fill" style="width:100%;background:var(--hp-green);"></div></div></div>
+      <div class="bar-wrap" style="margin-bottom:5px;"><div class="bar-row"><span>⚡ Skill Charge</span><span id="e-charge-text">0 / 10</span></div><div class="bar-track"><div id="e-charge-bar" class="bar-fill" style="width:0%;background:var(--charge-cyan);"></div></div></div>
+      <div id="e-enemies-status" style="font-size:11px;color:var(--text-muted);">Mobs: 0 | Mini-Boss: 0</div>
+      <div id="e-puzzle-status" style="font-size:11px;color:#ffd452;margin-top:2px;">Seal: Open</div>
+      <div id="e-buff-status" style="font-size:11px;color:#8de8ff;margin-top:2px;">Floor Buff: None</div>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-exp-range" class="cyan" style="display:none;">🎯 Snipe Enemy</button>
+      <button id="btn-exp-inv">🎒 Bag / Equip</button>
+      <button id="btn-exp-skills">📖 Skills &amp; Stats</button>
+      <button id="btn-exp-camp" class="danger">🏕 Return to Camp</button>
+    </div>
+  </div>
+  <div class="hud-bottom">
+    <div class="jrpg-box explore-log" id="explore-log">Click tiles to move or use WASD/Arrows.</div>
+    <div class="dpad">
+      <div></div><button data-dir="0,-1">▲</button><div></div>
+      <button data-dir="-1,0">◀</button><button data-dir="0,0">•</button><button data-dir="1,0">▶</button>
+      <div></div><button data-dir="0,1">▼</button><div></div>
+    </div>
+  </div>
+</section>
+
+<section id="combat-screen" class="screen">
+  <div class="combat-hud-row">
+    <div class="jrpg-box combatant-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong id="c-hero-name" style="color:var(--gold);">Hero</strong><span id="c-hero-badges" style="font-size:11px;color:var(--text-muted);">Lv 1</span></div>
+      <div class="bar-wrap" style="margin-bottom:5px;"><div class="bar-row"><span>HP</span><span id="c-hero-hp-text">100 / 100</span></div><div class="bar-track"><div id="c-hero-hp-bar" class="bar-fill" style="width:100%;background:var(--hp-green);"></div></div></div>
+      <div class="bar-wrap"><div class="bar-row"><span>⚡ Skill Charge</span><span id="c-charge-text">0 / 10</span></div><div class="bar-track"><div id="c-charge-bar" class="bar-fill" style="width:0%;background:var(--charge-cyan);"></div></div></div>
+      <div id="c-hero-effects" style="font-size:11px;color:#9ce8ff;margin-top:4px;"></div>
+    </div>
+    <div class="jrpg-box combatant-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong id="c-enemy-name" style="color:#ff8484;">Monster</strong><span id="c-enemy-meta" style="font-size:11px;">Lv 1</span></div>
+      <div class="bar-wrap" style="margin-bottom:5px;"><div class="bar-row"><span>HP</span><span id="c-enemy-hp-text">50 / 50</span></div><div class="bar-track"><div id="c-enemy-hp-bar" class="bar-fill" style="width:100%;background:var(--hp-red);"></div></div></div>
+      <div id="c-enemy-passive" style="font-size:11px;color:var(--text-muted);">Passive: —</div>
+      <div id="c-enemy-effects" style="font-size:11px;color:#ffc078;margin-top:3px;"></div>
+    </div>
+  </div>
+  <div class="jrpg-box combat-stage-wrap"><canvas id="combat-canvas"></canvas></div>
+  <div class="combat-bottom">
+    <div class="jrpg-box combat-controls">
+      <div class="combat-tabs">
+        <button id="tab-normal" class="tab-active">⚔ Normal Skills (1/Turn)</button>
+        <button id="tab-charged">⚡ Charged Skills (Free!)</button>
+        <button id="tab-heal">🧪 Healing Items</button>
+        <button id="btn-flee" class="danger" style="margin-left:auto;">🏃 Flee</button>
+      </div>
+      <div class="skill-grid" id="combat-action-grid"></div>
+    </div>
+    <div class="jrpg-box combat-log-box"><h4>BATTLE CHRONICLE</h4><div class="combat-log-list" id="combat-log"></div></div>
+  </div>
+</section>
+
+<div id="modal-backdrop" class="modal-backdrop">
+  <div id="modal-card" class="jrpg-box modal-card">
+    <div class="modal-head"><h3 id="modal-title">Modal</h3><button id="modal-close" style="padding:4px 10px;font-size:12px;">✕</button></div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* 1. AUDIO */
+const AudioFX = {
+  ctx:null, enabled:true,
+  ensure(){if(!this.enabled)return null;if(!this.ctx){const A=window.AudioContext||window.webkitAudioContext;if(A)this.ctx=new A();}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume().catch(()=>{});return this.ctx;},
+  tone(f,d=.08,t='square',v=.08,s=null){const c=this.ensure();if(!c)return;const n=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.setValueAtTime(f,n);if(s)o.frequency.exponentialRampToValueAtTime(Math.max(30,s),n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+d);},
+  click(){this.tone(540,.045,'square',.05);},
+  step(){this.tone(130,.03,'triangle',.03,90);},
+  attack(cls,w=''){if(/gun|rifle|pistol/i.test(w)){this.tone(160,.09,'sawtooth',.12,45);setTimeout(()=>this.tone(90,.08,'square',.08,40),25);}else if(cls==='melee')this.tone(240,.11,'sawtooth',.09,80);else if(cls==='ranged')this.tone(720,.12,'triangle',.08,280);else this.tone(420,.18,'sine',.09,860);},
+  hit(cr=false){if(cr){this.tone(180,.14,'sawtooth',.12,60);setTimeout(()=>this.tone(660,.12,'square',.09,980),40);}else this.tone(140,.10,'square',.09,55);},
+  heal(){[523,659,784].forEach((f,i)=>setTimeout(()=>this.tone(f,.11,'sine',.08),i*70));},
+  levelUp(){[523,659,784,1046].forEach((n,i)=>setTimeout(()=>this.tone(n,.14,'square',.08),i*85));},
+  loot(){[587,880].forEach((n,i)=>setTimeout(()=>this.tone(n,.10,'triangle',.08),i*70));}
+};
+
+/* 2. PIXEL SPRITES & HELD WEAPONS */
+const SpriteEngine = (() => {
+  const cache={}, S=16;
+  const mc=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
+  const dg=(ctx,ox,oy,g,p)=>{for(let y=0;y<g.length;y++)for(let x=0;x<g[y].length;x++){const ch=g[y][x];if(ch!=='.'&&p[ch]){ctx.fillStyle=p[ch];ctx.fillRect(ox+x,oy+y,1,1);}}};
+  const compile=(base,pal,fx='#d8e3f0')=>{
+    const sh=mc(S*4,S*4),ctx=sh.getContext('2d');
+    const rv=(c,r,dy,dx,pose,fi)=>{
+      const t=mc(S,S),tx=t.getContext('2d');dg(tx,dx,dy,base,pal);
+      if(pose==='walk'){tx.clearRect(4,13,8,3);tx.fillStyle=pal.B||pal.D||'#222';tx.fillRect(5,fi%2?14:13,2,2);tx.fillRect(9,fi%2?13:14,2,2);}
+      else if(pose==='skill'){if(fi===0){tx.fillStyle=fx;tx.fillRect(1,5,2,5);}else if(fi<3){tx.fillStyle='#fff';tx.fillRect(12,3,2,8);tx.fillStyle=fx;tx.fillRect(13,2,2,10);}}
+      else if(pose==='hit'&&fi<2){tx.globalCompositeOperation='source-atop';tx.fillStyle=fi===0?'rgba(255,255,255,.85)':'rgba(255,60,70,.65)';tx.fillRect(0,0,S,S);tx.globalCompositeOperation='source-over';}
+      ctx.drawImage(t,c*S,r*S);
+    };
+    [0,0,1,0].forEach((d,f)=>rv(f,0,d,0,'idle',f));
+    [0,-1,0,-1].forEach((d,f)=>rv(f,1,d,f===1?1:f===3?-1:0,'walk',f));
+    [-1,2,3,1].forEach((d,f)=>rv(f,2,f===1?-1:0,d,'skill',f));
+    [-2,-1,0].forEach((d,f)=>rv(f,3,f===0?-1:0,d,'hit',f));
+    return sh;
+  };
+  const G={
+    melee:['.....HHHHH......','....HHHHHHH.....','....HSSSSSH.....','....HSEESH......','.....SSSSS......','...CCAAAAACC....','..CCAAAAAAAACC..','..CAABBBBBAAC...','..CCABBBBBAAC...','....AAAAAA......','....AA..AA......','....AA..AA......','....BB..BB......','....BB..BB......','................','................'],
+    ranged:['.....HHHHH......','....HHHHHHH.....','....HHSSSHH.....','.....SEESH......','.....SSSSS......','...CCAAAAACC....','..CCAAAAAAAACC..','..CAABBBBBAAC...','...CABBBBBAAC...','....AAAAAA......','....AA..AA......','....AA..AA......','....BB..BB......','....BB..BB......','................','................'],
+    magic:['......HHH.......','.....HHHHH......','....HHHHHHH.....','....HSSSSSH.....','....HSEESH......','.....SSSSS......','...CCAAAAACC....','..CCAAAAAAAACC..','..CCAAAAAAACC...','...CAAAAAAAC....','...CAAAAAAAC....','....AA..AA......','....BB..BB......','....BB..BB......','................','................'],
+    angel:['.W...HHHHH...W..','WW..HHHHHHH..WW.','WWW.HSSSSSH.WWW.','WW..HSEESH...WW.','.....SSSSS......','...CCAAAAACC....','..CCAAAAAAAACC..','..CCAAAAAAACC...','....AAAAAA......','....AA..AA......','....AA..AA......','....BB..BB......','....BB..BB......','................','................','................'],
+    demon:['.H...HHHHH...H..','.HH.HHHHHHH.HH..','....HSSSSSH.....','....HSEESH......','.....SSSSS......','.W.CCAAAAACC.W..','WWCCAAAAAAAACCWW','..CAABBBBBAAC...','....AAAAAA......','....AA..AA......','....AA..AA......','....BB..BB......','....BB..BB......','................','................','................'],
+    slime:['................','................','................','......GGGG......','....GGGGGGGG....','...GGGGGGGGGG...','..GGGWWGGWWGGG..','..GGGWKGGWKGGG..','..GGGGGGGGGGGG..','..GGDDDDDDDDGG..','...DDDDDDDDDD...','....DDDDDDDD....','................','................','................','................'],
+    goblin:['................','....GG..GG......','...GGGGGGGG.....','....GGEGGG......','....GGMMGG......','...AAAAAAAA.....','..CCAAAAAAC.....','..CCABBBBAA.....','...AAABBBAA.....','....AA..AA......','....GG..GG......','....BB..BB......','................','................','................','................'],
+    skeleton:['.....WWWWW......','....WWWWWWW.....','....WKWWWKW.....','.....WWWWW......','.....WKWKW......','....WWWWWWW.....','...W.WWWWW.W....','..W..W.W.W..W...','.....WWWWW......','.....W...W......','.....W...W......','....WW...WW.....','................','................','................','................'],
+    wisp:['......CC........','.....CCCC.......','....CCWWCC......','...CCWWWWCC.....','...CWKWWKWC.....','...CCWWWWCC.....','....CCCCCC......','....CC..CC......','.....C..C.......','......CC........','.......C........','................','................','................','................','................'],
+    beast:['..GG........GG..','..GGGGGGGGGGGG..','...GGEGGGGGEG...','...GGGGWWGGGG...','..AAAAAAAAAAAA..','..CCAAAAAAAACC..','...AAABBBBAAA...','....AA....AA....','....AA....AA....','....BB....BB....','................','................','................','................','................','................'],
+    golem:['....SSSSSSSS....','...SSSSSSSSSS...','...SSSEEEESSS...','...SSSSSSSSSS...','.SSSSAAAAAASSSS.','.SS.SAAAAAAS.SS.','.SS.SAAAAAAS.SS.','....SAAAAAAS....','....SSS..SSS....','....SSS..SSS....','....BBB..BBB....','................','................','................','................','................'],
+    knight:['.....MMMMM......','....MMMMMMM.....','....MKKKKKM.....','....MKEEEKM.....','....MMMMMMM.....','..CCMMMMMMMCC...','.CCMMAAAAAMMCC..','.CCMMAAAAAMMCC..','...MMMMMMMMM....','....MM..MM......','....MM..MM......','....BB..BB......','................','................','................','................'],
+    lich:['.....CCCCC......','....CCCCCCC.....','....CKWWWKc.....','....CKEEEKC.....','.....WWWWW......','..PPCCCCCCCCPP..','..PPCCCCCCCCPP..','...PCCCCCCCCP...','...PCCCCCCCCP...','....CCCCCCCC....','.....CC..CC.....','................','................','................','................','................'],
+    boss:['.H...HHHHH...H..','.HH.HHHHHHH.HH..','..HHHHHHHHHHH...','...HHEEEEEEHH...','...HHHHHHHHHH...','.WWAAAAAAAAAAWW.','WWWAAABBBBAAAWWW','WW.AAABBBBAAA.WW','...AAAAAAAAAA...','....AAA..AAA....','....AAA..AAA....','...BBB....BBB...','................','................','................','................']
+  };
+  const D={
+    hero_melee:[G.melee,{H:'#9aa7b8',S:'#f5cfa8',E:'#1e2030',C:'#a8333f',A:'#5e6b82',B:'#3b302b'},'#d6ecff'],
+    hero_ranged:[G.ranged,{H:'#2f7046',S:'#f2c8a0',E:'#1e2030',C:'#499e63',A:'#3a5743',B:'#573b26'},'#a6ff9e'],
+    hero_magic:[G.magic,{H:'#3a52b8',S:'#f2cba7',E:'#1c2440',C:'#6f42c9',A:'#2d3b87',B:'#2a2240'},'#7be3ff'],
+    hero_city:[G.ranged,{H:'#3b4154',S:'#f2c8a0',E:'#1e2030',C:'#c77b30',A:'#485069',B:'#2a201b'},'#ffd452'],
+    hero_crypt:[G.melee,{H:'#6b758c',S:'#d4d8e0',E:'#4de1ff',C:'#5d348f',A:'#3e4359',B:'#1f202b'},'#99d6ff'],
+    hero_forest:[G.ranged,{H:'#276b37',S:'#f5cfa8',E:'#1b2e1e',C:'#64b84d',A:'#385c3e',B:'#4f3622'},'#7aff8a'],
+    hero_swamp:[G.magic,{H:'#3e6656',S:'#cbe3c1',E:'#1d3326',C:'#7e47a8',A:'#2c473c',B:'#22302a'},'#a5ff70'],
+    hero_cem:[G.lich,{C:'#3c4a5e',c:'#3c4a5e',K:'#181e26',W:'#d8ebe4',E:'#70ffad',P:'#6f42c9'},'#70ffad'],
+    hero_castle:[G.melee,{H:'#ffd452',S:'#f5cfa8',E:'#1e2030',C:'#2b5bb5',A:'#d9e2f0',B:'#5e4729'},'#ffe680'],
+    hero_lab:[G.ranged,{H:'#8cb0c4',S:'#f2cba7',E:'#2de0ff',C:'#e06b38',A:'#415463',B:'#262d36'},'#5ce6ff'],
+    hero_sea:[G.melee,{H:'#2b87a8',S:'#9ee6f0',E:'#0c2a38',C:'#4fd6d6',A:'#215a75',B:'#163a4d'},'#75f6ff'],
+    hero_ruins:[G.ranged,{H:'#d6a74b',S:'#e0b489',E:'#1e1810',C:'#a63a3a',A:'#876734',B:'#4a361a'},'#ffcf6b'],
+    hero_hell:[G.demon,{H:'#a8283b',S:'#e89b8e',E:'#ffd452',C:'#ff6b35',A:'#4a1822',B:'#240c11',W:'#331118'},'#ff6b35'],
+    hero_heaven:[G.angel,{H:'#fff0a8',S:'#f7dec8',E:'#47a8ff',C:'#8ad8ff',A:'#f0f4ff',B:'#b89d58',W:'#fff'},'#fff6b8'],
+    slime:[G.slime,{G:'#47db87',D:'#248f54',W:'#fff',K:'#11291b'},'#6bffb0'],
+    bog_slime:[G.slime,{G:'#80b83d',D:'#436b1c',W:'#fff',K:'#1b260c'},'#b7ff59'],
+    goblin:[G.goblin,{G:'#62b350',E:'#ff5247',M:'#d9efc8',A:'#755438',C:'#9c714a',B:'#3b291a'},'#ffb870'],
+    bandit:[G.melee,{H:'#3d3647',S:'#e8bea0',E:'#1c1824',C:'#7a2936',A:'#4e455c',B:'#29201c'},'#cfd4dc'],
+    skeleton:[G.skeleton,{W:'#e8e5d8',K:'#1b1824'},'#e8e5d8'],
+    wisp:[G.wisp,{C:'#49c8ff',W:'#e8fbff',K:'#0c3047'},'#7ee6ff'],
+    orc:[G.beast,{G:'#4d8a3f',E:'#ff4f4f',W:'#f0ead8',A:'#54463d',C:'#87705e',B:'#2b201b'},'#ff7b52'],
+    treant:[G.golem,{S:'#5e452e',E:'#70ff66',A:'#3b6b32',B:'#302216'},'#70ff66'],
+    gargoyle:[G.golem,{S:'#788099',E:'#ff6947',A:'#52596b',B:'#303542'},'#a2b0d4'],
+    imp:[G.wisp,{C:'#ff6338',W:'#ffd27a',K:'#3d0c08'},'#ff8247'],
+    wraith:[G.lich,{C:'#58408a',c:'#58408a',K:'#120b24',W:'#a896d4',E:'#4de1ff',P:'#36235c'},'#996bff'],
+    knight:[G.knight,{M:'#4e5466',K:'#13141a',E:'#ff3b52',C:'#7a2534',A:'#353947',B:'#1e2029'},'#ff5978'],
+    lich:[G.lich,{C:'#2f6e78',c:'#2f6e78',K:'#0b1b21',W:'#d9f0ec',E:'#75ff9e',P:'#5d348f'},'#75ff9e'],
+    bot:[G.golem,{S:'#8da4b8',E:'#3ec6ff',A:'#4e6173',B:'#2d3945'},'#3ec6ff'],
+    sea_beast:[G.beast,{G:'#2c879e',E:'#ffef6b',W:'#c9fbff',A:'#1f5c6e',C:'#4fd6cf',B:'#143845'},'#4fd6cf'],
+    mummy:[G.skeleton,{W:'#d9c08c',K:'#3b2e16'},'#ffd270'],
+    seraph:[G.angel,{H:'#ffd452',S:'#fff0d6',E:'#ff4d79',C:'#a3e0ff',A:'#e6e9f5',B:'#b89948',W:'#fff'},'#ffd452'],
+    void:[G.wisp,{C:'#9b47ff',W:'#f3d4ff',K:'#1a0633'},'#d08aff'],
+    boss:[G.boss,{H:'#8f1f34',E:'#ffd452',W:'#4b2569',A:'#3a1829',B:'#1f0b17'},'#ff4769']
+  };
+  Object.entries(D).forEach(([k,v])=>{cache[k]=compile(v[0],v[1],v[2]);});
+  const RC={common:'#cfd4dc',uncommon:'#59e388',rare:'#4da6ff',epic:'#c76bff',legendary:'#ff9d3b'};
+
+  function drawWeapon(ctx,w,x,y,size,flip=false,pose='idle',animT=0){
+    if(!w)return;
+    const wt=w.weaponType||w.name||'',clr=RC[w.rarity]||'#cfd4dc',s=size/16;
+    ctx.save();ctx.translate(x+(flip?size*.22:size*.78),y+size*.56);if(flip)ctx.scale(-1,1);
+    let rot=pose==='skill'?Math.sin(animT*2.2)*1.15-.35:pose==='walk'?Math.sin(animT*1.5)*.18:.1;
+    if(/bow|gun|rifle|pistol/i.test(wt)&&!/crossbow/i.test(wt))rot=pose==='skill'?-.12:.04;
+    ctx.rotate(rot);
+    if(/gun|rifle|pistol/i.test(wt)){
+      ctx.fillStyle='#5c4028';ctx.fillRect(-1*s,0,3*s,2.5*s);ctx.fillStyle='#333b4a';ctx.fillRect(0,-1.5*s,6.5*s,1.8*s);ctx.fillStyle=clr;ctx.fillRect(1*s,-1.5*s,4.5*s,.7*s);
+      if(pose==='skill'){ctx.fillStyle='#ffd452';ctx.fillRect(6.5*s,-2.5*s,3*s,3*s);}
+    }else if(/crossbow/i.test(wt)){
+      ctx.fillStyle='#6e4726';ctx.fillRect(-1*s,-.5*s,6*s,1.5*s);ctx.strokeStyle=clr;ctx.lineWidth=Math.max(1.5,s*.8);ctx.beginPath();ctx.arc(4*s,0,3.2*s,-1.1,1.1);ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(1*s,-.5*s,4.5*s,.7*s);
+    }else if(/bow/i.test(wt)){
+      ctx.strokeStyle='#8c5a2b';ctx.lineWidth=Math.max(2,s*.9);ctx.beginPath();ctx.arc(0,0,4.5*s,-1.25,1.25);ctx.stroke();
+      ctx.strokeStyle='#e8e5d8';ctx.lineWidth=Math.max(1,s*.35);ctx.beginPath();ctx.moveTo(1.5*s,-4.1*s);ctx.lineTo(pose==='skill'?-1.5*s:1.5*s,0);ctx.lineTo(1.5*s,4.1*s);ctx.stroke();
+      if(pose==='skill'){ctx.fillStyle=clr;ctx.fillRect(-1*s,-.4*s,6.5*s,.9*s);}
+    }else if(/knives|dagger/i.test(wt)&&w.classReq==='ranged'){
+      ctx.fillStyle='#5c4028';ctx.fillRect(-.5*s,0,1.5*s,2*s);ctx.fillStyle=clr;ctx.fillRect(.5*s,-3.5*s,1.5*s,4*s);
+    }else if(/staff/i.test(wt)){
+      ctx.fillStyle='#6b4728';ctx.fillRect(-.6*s,-7*s,1.4*s,11*s);ctx.fillStyle=clr;ctx.beginPath();ctx.arc(.1*s,-7.8*s,2*s,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(.1*s,-7.8*s,.8*s,0,Math.PI*2);ctx.fill();
+    }else if(/grimoire|tome/i.test(wt)){
+      ctx.fillStyle='#4b2369';ctx.fillRect(-1.5*s,-2.5*s,4.2*s,5*s);ctx.fillStyle=clr;ctx.fillRect(-.5*s,-1.5*s,2.2*s,3*s);
+    }else if(/orb/i.test(wt)){
+      ctx.fillStyle=clr;ctx.beginPath();ctx.arc(1*s,-2*s,2.4*s,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(.4*s,-2.6*s,.9*s,0,Math.PI*2);ctx.fill();
+    }else if(/wand/i.test(wt)){
+      ctx.fillStyle='#754e2c';ctx.fillRect(-.5*s,-4.5*s,1.2*s,6.5*s);ctx.fillStyle=clr;ctx.fillRect(-1*s,-6*s,2.2*s,2*s);
+    }else if(/axe/i.test(wt)){
+      ctx.fillStyle='#5e3e24';ctx.fillRect(-.6*s,-6.5*s,1.3*s,9.5*s);ctx.fillStyle=clr;ctx.fillRect(.5*s,-6.8*s,3.8*s,3.8*s);
+    }else if(/hammer/i.test(wt)){
+      ctx.fillStyle='#5e3e24';ctx.fillRect(-.6*s,-6.5*s,1.3*s,9.5*s);ctx.fillStyle=clr;ctx.fillRect(-2.4*s,-7.5*s,5.2*s,3*s);
+    }else if(/spear|trident/i.test(wt)){
+      ctx.fillStyle='#6b4728';ctx.fillRect(-.5*s,-8.5*s,1.2*s,12*s);ctx.fillStyle=clr;ctx.fillRect(-1*s,-10.5*s,2.2*s,2.5*s);
+    }else{
+      ctx.fillStyle='#6b4728';ctx.fillRect(-.6*s,0,1.3*s,2.5*s);ctx.fillStyle='#ffd452';ctx.fillRect(-2*s,-.8*s,4.2*s,1*s);ctx.fillStyle=clr;ctx.fillRect(-.8*s,-8*s,1.8*s,7.5*s);
+    }
+    ctx.restore();
+  }
+  function drawFrame(ctx,key,anim,frame,x,y,size,flip=false,weapon=null){
+    if(size<=0)return;
+    const sh=cache[key]||cache.goblin,row=({idle:0,walk:1,skill:2,hit:3})[anim]??0,col=Math.floor(Math.max(0,frame))%(anim==='hit'?3:4);
+    ctx.save();ctx.imageSmoothingEnabled=false;
+    if(flip){ctx.translate(x+size,y);ctx.scale(-1,1);ctx.drawImage(sh,col*S,row*S,S,S,0,0,size,size);}
+    else ctx.drawImage(sh,col*S,row*S,S,S,x,y,size,size);
+    ctx.restore();
+    if(weapon)drawWeapon(ctx,weapon,x,y,size,flip,anim,frame);
+  }
+  return {drawFrame};
+})();
+
+/* 3. CLASSES, 11 STORY DUNGEONS (CITY -> HEAVEN) & 11 RECRUITABLE HEROES */
+const CLASS_INFO={
+  melee:{name:'Melee',badge:'badge-melee',range:1,weaponTypes:['Broadsword','Battleaxe','Warhammer','Greatspear']},
+  ranged:{name:'Ranged',badge:'badge-ranged',range:5,weaponTypes:['Longbow','Crossbow','Throwing Knives','Flintlock Pistol','Arcane Rifle']},
+  magic:{name:'Magic',badge:'badge-magic',range:3,weaponTypes:['Arcane Staff','Runed Wand','Grimoire','Astral Orb']}
+};
+const CLASS_PASSIVES={
+  melee:[{id:'mp1',name:'Iron Bastion',desc:'+18% DEF and +15 Max HP.'},{id:'mp2',name:'Relentless Cleave',desc:'+12% Melee dmg & +5% Crit.'},{id:'mp3',name:'Bloodforged Grit',desc:'Heal 6% of Normal attack dmg.'},{id:'mp4',name:'Titan Resolve',desc:'+25 Max HP & 12% dmg reduction.'}],
+  ranged:[{id:'rp1',name:'Hawkeye Precision',desc:'+8% ACC & +10% Crit.'},{id:'rp2',name:'Windstep',desc:'+10% Evasion & +10% Ranged dmg.'},{id:'rp3',name:'Barbed Volleys',desc:'Crits apply Bleed (2t).'},{id:'rp4',name:'Quickdraw Reflex',desc:'+12% Crit Dmg & +5% ATK.'}],
+  magic:[{id:'ap1',name:'Astral Ward',desc:'Start battle with 22% Max HP Shield.'},{id:'ap2',name:'Elemental Resonance',desc:'+15% Spell dmg & +8% Burn.'},{id:'ap3',name:'Mana Conduit',desc:'Charged skills cost 1 less Charge (min 5).'},{id:'ap4',name:'Arcane Recovery',desc:'Heal 5% Max HP on Charged skill.'}]
+};
+const STARTER_SKILLS={
+  melee:{normal:[{id:'sn_m1',name:'Heavy Slash',type:'normal',mult:1.15,acc:95,fx:'slash',desc:'Close-up slash. +1 Charge (+2 Crit).'},{id:'sn_m2',name:'Shockwave Edge',type:'normal',mult:.98,acc:95,ranged:true,debuffDef:.25,fx:'wave',desc:'Ranged blade wave! -25% enemy DEF (2t).'}],charged:[{id:'si_m1',name:'Whirlwind Breaker',type:'charged',cost:6,mult:1.85,acc:100,critBonus:20,fx:'whirl',desc:'Charged cleave (+20% Crit). Costs 6 Charge.'}]},
+  ranged:{normal:[{id:'sn_r1',name:'Piercing Shot',type:'normal',mult:1.12,acc:97,armorPierce:.3,fx:'shot',desc:'Ignores 30% DEF. +1 Charge (+2 Crit).'},{id:'sn_r2',name:'Twin Volley',type:'normal',mult:.62,hits:2,acc:92,fx:'shot',desc:'Fires 2 shots. Each builds Charge!'}],charged:[{id:'si_r1',name:'Deadeye Snipe',type:'charged',cost:6,mult:1.9,acc:100,critBonus:25,fx:'snipe',desc:'Charged snipe (+25% Crit). Costs 6 Charge.'}]},
+  magic:{normal:[{id:'sn_a1',name:'Arcane Bolt',type:'normal',mult:1.18,acc:96,fx:'arcane',desc:'Casts mana bolt. +1 Charge (+2 Crit).'},{id:'sn_a2',name:'Ember Pulse',type:'normal',mult:1.02,acc:95,burn:2,fx:'fire',desc:'Scorches foe with Burn (2t).'}],charged:[{id:'si_a1',name:'Aegis Nova',type:'charged',cost:6,mult:1.65,acc:100,shieldPct:.20,fx:'nova',desc:'Charged blast + 20% Shield. Costs 6 Charge.'}]}
+};
+
+const DUNGEONS=[
+  {id:'city',name:'Ashenveil City',theme:'city',reqLevel:1,floors:3,baseW:32,baseH:24,mobsPerFloor:[10,14,18],minisPerFloor:[1,1,2],lvStart:1,wall:'#4a4259',wallTop:'#6e6382',floorA:'#272530',floorB:'#2d2b38',prop:'lamp',
+   storyIn:'Act I — The Fallen Gate: Crimson mist engulfs Ashenveil City. Rogue watchmen guard the breach leading beneath the cathedral.',
+   storyOut:'With Riot Captain Voss defeated, iron keys unlock the ancient crypts beneath Ashenveil.',
+   mobs:[{name:'Corrupt Watchman',sprite:'bandit',kind:'physical'},{name:'Alley Goblin',sprite:'goblin',kind:'physical'},{name:'Lantern Wisp',sprite:'wisp',kind:'elemental'}],
+   minis:[{name:'Ironfist Enforcer',sprite:'knight',kind:'physical'}],boss:{name:'Voss, Riot Captain',sprite:'knight',kind:'physical'},
+   recruit:{id:'hero_city',name:'Kaelen',title:'Ashen Gunslinger',baseClass:'ranged',sprite:'hero_city',weaponName:'Flintlock Pistol',passive:{id:'uc_city',name:'Blackpowder Reflex',desc:'+12% Crit & +10% Ranged dmg.'},skill:{id:'us_city',name:'Silver Barrage',type:'normal',mult:.78,hits:2,acc:97,critBonus:15,fx:'shot',desc:'Fires twin silver rounds (+15% Crit).'}}},
+  {id:'crypt',name:'The Abyssal Crypt',theme:'crypt',reqLevel:3,floors:3,baseW:35,baseH:27,mobsPerFloor:[15,30,40],minisPerFloor:[1,2,4],lvStart:2,wall:'#39364f',wallTop:'#565175',floorA:'#1d1b29',floorB:'#222030',prop:'torch',
+   storyIn:'Act II — Echoes Beneath: Beneath the city lies the Abyssal Crypt, where Malakor commands relentless undead swarms.',
+   storyOut:'Malakor shatters, dropping a blighted root-map pointing toward Whisperwood beyond the walls.',
+   mobs:[{name:'Crypt Slime',sprite:'slime',kind:'elemental'},{name:'Goblin Raider',sprite:'goblin',kind:'physical'},{name:'Bone Scout',sprite:'skeleton',kind:'physical'},{name:'Crypt Wisp',sprite:'wisp',kind:'elemental'}],
+   minis:[{name:'Goblin Warlord',sprite:'orc',kind:'physical'},{name:'Dread Gargoyle',sprite:'gargoyle',kind:'physical'}],boss:{name:'Malakor, Crypt Sovereign',sprite:'boss',kind:'elemental'},
+   recruit:{id:'hero_crypt',name:'Dorian',title:'Crypt Warden',baseClass:'melee',sprite:'hero_crypt',weaponName:'Broadsword',passive:{id:'uc_crypt',name:'Graveguard Ward',desc:'+20% DEF & +20 Max HP.'},skill:{id:'us_crypt',name:'Tomb Breaker',type:'normal',mult:1.35,acc:96,debuffDef:.30,fx:'slash',desc:'Breaks 30% enemy DEF (2t).'}}},
+  {id:'forest',name:'Whisperwood Blight',theme:'forest',reqLevel:5,floors:3,baseW:38,baseH:29,mobsPerFloor:[16,22,28],minisPerFloor:[1,2,2],lvStart:5,wall:'#1f4528',wallTop:'#346e42',floorA:'#132418',floorB:'#172b1d',prop:'tree',
+   storyIn:'Act III — Roots of Rot: Crypt blight twists Whisperwood into a feral thicket blocking the road to the marshes.',
+   storyOut:'The Elder Treant purified, the canopy parts toward the noxious Mire of Sorrow.',
+   mobs:[{name:'Blight Slime',sprite:'bog_slime',kind:'elemental'},{name:'Forest Orc',sprite:'orc',kind:'physical'},{name:'Blighted Treant',sprite:'treant',kind:'physical'},{name:'Spore Wisp',sprite:'wisp',kind:'elemental'}],
+   minis:[{name:'Thornback Hulk',sprite:'treant',kind:'physical'},{name:'Verdant Stalker',sprite:'orc',kind:'physical'}],boss:{name:'Sylvanus, Blighted Elder',sprite:'treant',kind:'elemental'},
+   recruit:{id:'hero_forest',name:'Lyra',title:'Verdant Ranger',baseClass:'ranged',sprite:'hero_forest',weaponName:'Recurve Bow',passive:{id:'uc_forest',name:'Canopy Agility',desc:'+12% Evasion & +10% ACC.'},skill:{id:'us_forest',name:'Gale Piercer',type:'normal',mult:1.32,acc:99,armorPierce:.40,fx:'shot',desc:'Wind arrow ignoring 40% DEF.'}}},
+  {id:'swamp',name:'Mire of Sorrow',theme:'swamp',reqLevel:8,floors:3,baseW:42,baseH:32,mobsPerFloor:[18,24,30],minisPerFloor:[1,2,3],lvStart:8,wall:'#2b3d28',wallTop:'#435e3e',floorA:'#182118',floorB:'#1c2920',prop:'pool',
+   storyIn:'Act IV — Drowned Secrets: Cultists channel dark alchemy in the venomous bog, feeding power to an ancient cemetery.',
+   storyOut:'Miremother Vexia falls, exposing a stone causeway into Hollowbone Necropolis.',
+   mobs:[{name:'Mire Slime',sprite:'bog_slime',kind:'elemental'},{name:'Swamp Brute',sprite:'orc',kind:'physical'},{name:'Mire Wraith',sprite:'wraith',kind:'elemental'}],
+   minis:[{name:'Plague Fiend',sprite:'bog_slime',kind:'elemental'},{name:'Marsh Stalker',sprite:'gargoyle',kind:'physical'}],boss:{name:'Miremother Vexia',sprite:'boss',kind:'elemental'},
+   recruit:{id:'hero_swamp',name:'Morven',title:'Plague Alchemist',baseClass:'magic',sprite:'hero_swamp',weaponName:'Runed Wand',passive:{id:'uc_swamp',name:'Venom Brew',desc:'25% chance to Burn/Poison on hit.'},skill:{id:'us_swamp',name:'Miasma Burst',type:'normal',mult:1.25,acc:96,burn:3,fx:'fire',desc:'Toxic blast inflicting 3-turn Burn.'}}},
+  {id:'cemetery',name:'Hollowbone Necropolis',theme:'cemetery',reqLevel:11,floors:4,baseW:44,baseH:34,mobsPerFloor:[18,24,28,34],minisPerFloor:[1,2,2,3],lvStart:11,wall:'#363b47',wallTop:'#545c6e',floorA:'#181b21',floorB:'#1e222b',prop:'grave',
+   storyIn:'Act V — The Risen Choir: Fallen champions rise from Hollowbone wearing the crest of Ironclad Bastion.',
+   storyOut:'Nazaroth falls silent. You claim the Royal Signet needed to breach Ironclad Bastion.',
+   mobs:[{name:'Risen Skeleton',sprite:'skeleton',kind:'physical'},{name:'Grave Wraith',sprite:'wraith',kind:'elemental'},{name:'Tomb Lich',sprite:'lich',kind:'elemental'}],
+   minis:[{name:'Crypt Champion',sprite:'knight',kind:'physical'},{name:'Pale Cantor',sprite:'lich',kind:'elemental'}],boss:{name:'Nazaroth, Lord of Graves',sprite:'lich',kind:'elemental'},
+   recruit:{id:'hero_cem',name:'Vesper',title:'Soul Necromancer',baseClass:'magic',sprite:'hero_cem',weaponName:'Grimoire',passive:{id:'uc_cem',name:'Soul Siphon',desc:'Heal 10% of all skill damage.'},skill:{id:'us_cem',name:'Grave Harvest',type:'normal',mult:1.22,acc:97,lifesteal:.35,fx:'arcane',desc:'Drains life for 35% of dmg dealt.'}}},
+  {id:'castle',name:'Ironclad Bastion',theme:'castle',reqLevel:14,floors:4,baseW:48,baseH:36,mobsPerFloor:[20,26,30,36],minisPerFloor:[1,2,3,3],lvStart:14,wall:'#453a4f',wallTop:'#6b5a7a',floorA:'#241b26',floorB:'#2b202e',prop:'banner',
+   storyIn:'Act VI — The Usurper\'s Keep: Royal knights are enslaved by mind-control sigils forged in a secret subterranean lab.',
+   storyOut:'Regent Aurelius breaks free of his curse, revealing the hidden lift to Chronos Bio-Lab.',
+   mobs:[{name:'Cursed Knight',sprite:'knight',kind:'physical'},{name:'Castle Gargoyle',sprite:'gargoyle',kind:'physical'},{name:'Court Warlock',sprite:'wraith',kind:'elemental'}],
+   minis:[{name:'Royal Guard',sprite:'knight',kind:'physical'},{name:'Tower Gargoyle',sprite:'gargoyle',kind:'physical'}],boss:{name:'Regent Aurelius',sprite:'boss',kind:'physical'},
+   recruit:{id:'hero_castle',name:'Seraphine',title:'Royal Paladin',baseClass:'melee',sprite:'hero_castle',weaponName:'Warhammer',passive:{id:'uc_castle',name:'Aegis Oath',desc:'+15% DEF & +10% ATK.'},skill:{id:'us_castle',name:'Radiant Smite',type:'normal',mult:1.38,acc:98,lifesteal:.15,fx:'slash',desc:'138% holy strike & heals 15%.'}}},
+  {id:'lab',name:'Chronos Bio-Lab',theme:'lab',reqLevel:17,floors:4,baseW:50,baseH:38,mobsPerFloor:[22,28,32,38],minisPerFloor:[2,2,3,3],lvStart:17,wall:'#2c4654',wallTop:'#487187',floorA:'#162129',floorB:'#1b2933',prop:'vat',
+   storyIn:'Act VII — Forbidden Synthesis: Clockwork sentries and arcane reactors guard the bathysphere bound for the Sunken Trench.',
+   storyOut:'Omega Protocol powers down, launching the bathysphere down to the Sunken Trench of Thalassa.',
+   mobs:[{name:'Chronos Bot',sprite:'bot',kind:'physical'},{name:'Plasma Wisp',sprite:'wisp',kind:'elemental'},{name:'Mutant Slime',sprite:'slime',kind:'elemental'}],
+   minis:[{name:'Siege Automaton',sprite:'bot',kind:'physical'},{name:'Arcane Core',sprite:'void',kind:'elemental'}],boss:{name:'Omega Protocol-09',sprite:'bot',kind:'elemental'},
+   recruit:{id:'hero_lab',name:'Dr. Zeke',title:'Techno-Machinist',baseClass:'ranged',sprite:'hero_lab',weaponName:'Arcane Rifle',passive:{id:'uc_lab',name:'Overclocked Optics',desc:'+12% Crit & +18% Crit Dmg.'},skill:{id:'us_lab',name:'Railgun Pierce',type:'normal',mult:1.40,acc:98,armorPierce:.45,fx:'snipe',desc:'Railgun round ignoring 45% DEF.'}}},
+  {id:'sea',name:'Sunken Trench of Thalassa',theme:'sea',reqLevel:20,floors:4,baseW:52,baseH:40,mobsPerFloor:[24,30,34,40],minisPerFloor:[2,2,3,4],lvStart:20,wall:'#194b5e',wallTop:'#2a7996',floorA:'#0e2530',floorB:'#112d3b',prop:'coral',
+   storyIn:'Act VIII — Beneath the Tide: Abyssal leviathans guard the First Primeval Shard inside the sunken sea temple.',
+   storyOut:'Thalassa yields the Primeval Shard, warping you to the Sunbleached Sandvault.',
+   mobs:[{name:'Abyssal Kraken',sprite:'sea_beast',kind:'physical'},{name:'Tide Elemental',sprite:'wisp',kind:'elemental'},{name:'Drowned Knight',sprite:'knight',kind:'physical'}],
+   minis:[{name:'Trench Leviathan',sprite:'sea_beast',kind:'physical'},{name:'Siren Archon',sprite:'wraith',kind:'elemental'}],boss:{name:'Thalassa, Tide Empress',sprite:'boss',kind:'elemental'},
+   recruit:{id:'hero_sea',name:'Nerissa',title:'Tide Lancer',baseClass:'melee',sprite:'hero_sea',weaponName:'Greatspear',passive:{id:'uc_sea',name:'Flowing Guard',desc:'+10% Evasion & +15% ATK.'},skill:{id:'us_sea',name:'Riptide Thrust',type:'normal',mult:1.34,acc:97,ranged:true,fx:'wave',desc:'Tidal spear wave usable from afar!'}}},
+  {id:'ruins',name:'Sunbleached Sandvault',theme:'ruins',reqLevel:23,floors:5,baseW:54,baseH:41,mobsPerFloor:[24,30,34,38,44],minisPerFloor:[2,2,3,3,4],lvStart:23,wall:'#6e5530',wallTop:'#9e7c49',floorA:'#302516',floorB:'#382b1a',prop:'pillar',
+   storyIn:'Act IX — Memory of Kings: Ancient desert ruins seal the Planar Gate between the mortal world and Hell.',
+   storyOut:'Pharaoh Khepri crumbles, opening the Planar Gate straight into Cinderpit Inferno.',
+   mobs:[{name:'Risen Mummy',sprite:'mummy',kind:'physical'},{name:'Sand Golem',sprite:'golem',kind:'physical'},{name:'Solar Wisp',sprite:'imp',kind:'elemental'}],
+   minis:[{name:'Anubis Sentinel',sprite:'knight',kind:'physical'},{name:'Dune Lich',sprite:'lich',kind:'elemental'}],boss:{name:'Khepri, Eternal Pharaoh',sprite:'boss',kind:'physical'},
+   recruit:{id:'hero_ruins',name:'Zahir',title:'Dune Stalker',baseClass:'ranged',sprite:'hero_ruins',weaponName:'Crossbow',passive:{id:'uc_ruins',name:'Mirage Step',desc:'+14% Evasion & +10% Crit.'},skill:{id:'us_ruins',name:'Sunburst Bolt',type:'normal',mult:1.36,acc:98,burn:2,fx:'shot',desc:'Solar bolt dealing 136% + Burn (2t).'}}},
+  {id:'hell',name:'Cinderpit Inferno',theme:'hell',reqLevel:27,floors:5,baseW:58,baseH:43,mobsPerFloor:[26,32,36,40,46],minisPerFloor:[2,3,3,4,4],lvStart:27,wall:'#541b24',wallTop:'#852b39',floorA:'#210d11',floorB:'#291015',prop:'lava',
+   storyIn:'Act X — Crucible of Ash: In the depths of Hell, Archfiend Azazel guards the Key of Ascension to Heaven.',
+   storyOut:'Azazel falls! Golden wings lift you upward toward the corrupted Celestial Spire.',
+   mobs:[{name:'Hellfire Imp',sprite:'imp',kind:'elemental'},{name:'Abyssal Knight',sprite:'knight',kind:'physical'},{name:'Void Demon',sprite:'void',kind:'elemental'}],
+   minis:[{name:'Pit Behemoth',sprite:'orc',kind:'physical'},{name:'Infernal Warlock',sprite:'lich',kind:'elemental'}],boss:{name:'Azazel, Cinder Archfiend',sprite:'boss',kind:'elemental'},
+   recruit:{id:'hero_hell',name:'Ignis',title:'Hellfire Reaver',baseClass:'melee',sprite:'hero_hell',weaponName:'Battleaxe',passive:{id:'uc_hell',name:'Infernal Fury',desc:'+18% ATK & +10% Crit.'},skill:{id:'us_hell',name:'Hellcleaver',type:'normal',mult:1.45,acc:96,burn:3,fx:'slash',desc:'Blazing cleave dealing 145% + Burn (3t).'}}},
+  {id:'heaven',name:'Celestial Spire of Aethelgard',theme:'heaven',reqLevel:31,floors:5,baseW:60,baseH:45,mobsPerFloor:[28,34,38,42,50],minisPerFloor:[2,3,4,4,5],lvStart:31,wall:'#596387',wallTop:'#8c9bd1',floorA:'#23283d',floorB:'#2b314a',prop:'cloud',
+   storyIn:'Finale — Dawn of Eternity: Corrupted seraphs guard the Astral Throne. Purge Metatron to restore harmony across all 11 realms!',
+   storyOut:'Light floods every realm from Ashenveil City to the Celestial Spire. Harmony is restored across eternity!',
+   mobs:[{name:'Astral Sentinel',sprite:'seraph',kind:'physical'},{name:'Radiant Wisp',sprite:'wisp',kind:'elemental'},{name:'Void Seraph',sprite:'void',kind:'elemental'}],
+   minis:[{name:'Throne Guardian',sprite:'seraph',kind:'physical'},{name:'Eclipse Archon',sprite:'lich',kind:'elemental'}],boss:{name:'Metatron, Fallen Seraph',sprite:'seraph',kind:'elemental'},
+   recruit:{id:'hero_heaven',name:'Aurelia',title:'Celestial Seraph',baseClass:'magic',sprite:'hero_heaven',weaponName:'Astral Orb',passive:{id:'uc_heaven',name:'Divine Halo',desc:'Start with 28% Shield & +15% ATK.'},skill:{id:'us_heaven',name:'Starlight Judgment',type:'normal',mult:1.50,acc:100,healPct:.10,fx:'nova',desc:'150% radiant beam that heals 10% HP!'}}}
+];
+
+const MONSTER_PASSIVES={
+  physical:[{name:'Thick Carapace',desc:'Reduces incoming damage by 12%.'},{name:'Brutal Ferocity',desc:'+15% Attack power.'},{name:'Thorns Mail',desc:'Reflects 10% damage back on hit.'},{name:'Bloodied Rage',desc:'+25% Attack below 50% HP.'}],
+  elemental:[{name:'Arcane Shell',desc:'Starts battle with an elemental barrier.'},{name:'Searing Aura',desc:'Skills have 25% chance to Burn.'},{name:'Mana Siphon',desc:'Heals 12% of skill damage dealt.'},{name:'Unstable Core',desc:'+20% Skill power below 50% HP.'}]
+};
+const RARITIES=[{key:'common',label:'Common',cls:'item-common',mult:1,priceMult:1},{key:'uncommon',label:'Uncommon',cls:'item-uncommon',mult:1.25,priceMult:1.6},{key:'rare',label:'Rare',cls:'item-rare',mult:1.55,priceMult:2.5},{key:'epic',label:'Epic',cls:'item-epic',mult:1.95,priceMult:4},{key:'legendary',label:'Legendary',cls:'item-legendary',mult:2.45,priceMult:6.5}];
+const randInt=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=(a)=>a[Math.floor(Math.random()*a.length)];
+const uid=()=>'id_'+Math.random().toString(36).slice(2,10);
+const xpForNextLevel=(lv)=>Math.floor(45*Math.pow(1.26,lv-1));
+
+function getDiffStats(d=state.difficulty||1){
+  d=Math.max(1,Math.min(10,d));
+  return{level:d,enemyHpMult:+(1+(d-1)*.25).toFixed(2),enemyAtkMult:+(1+(d-1)*.20).toFixed(2),enemyDefMult:+(1+(d-1)*.16).toFixed(2),rewardMult:+(1+(d-1)*.15).toFixed(2),luckBonus:(d-1)*3,label:d===1?'Story':d<=3?'Adventurer':d<=5?'Veteran':d<=7?'Heroic':d<=9?'Brutal':'Nightmare'};
+}
+function rollRarity(floor=1,luck=0,isLuck=false,minTier=0){
+  const r=Math.random()*100+luck*1.15+getDiffStats().luckBonus+(isLuck?14:0)+(floor-1)*11;
+  return RARITIES[Math.min(4,Math.max(r>125?4:r>103?3:r>80?2:r>52?1:0,minTier))];
+}
+function generateWeapon(floor,lv,cls,luk,isLuck,minR=0,forcedType=null){
+  const rar=rollRarity(floor,luk,isLuck,minR),ri=RARITIES.indexOf(rar),wt=forcedType||pick(CLASS_INFO[cls].weaponTypes);
+  const pre=['Rusty','Tempered','Runed','Abyssal','Celestial'],suf=['of Might','of Precision','of Fury','of Fortune'];
+  const atk=Math.round((5+floor*2)*rar.mult*(1+(floor-1)*.25)*(1+(lv-1)*.18)),crit=[2,4,7,10,14][ri];
+  const sb=ri>=1?Math.max(1,Math.round(lv*.4*rar.mult)):0,mk=cls==='melee'?'str':cls==='ranged'?'dex':'int';
+  return{id:uid(),kind:'weapon',classReq:cls,weaponType:wt,name:`${pre[ri]} ${wt}${ri>=2?' '+pick(suf):''}`,rarity:rar.key,rarityLabel:rar.label,rarityCls:rar.cls,level:lv,floorFound:floor,atk,crit,bonusStat:sb?{[mk]:sb}:{},price:Math.round((32+lv*14+floor*18)*rar.priceMult),desc:`Lv.${lv} ${CLASS_INFO[cls].name} (${wt}). +${atk} ATK, +${crit}% Crit${sb?`, +${sb} ${mk.toUpperCase()}`:''}.`};
+}
+function generateArmor(floor,lv,luk,isLuck,minR=0){
+  const rar=rollRarity(floor,luk,isLuck,minR),ri=RARITIES.indexOf(rar);
+  const base=['Leather Brigandine','Chain Hauberk','Runed Vestments','Crypt Plate','Abyssal Aegis'][Math.min(4,Math.max(0,Math.floor((floor-1)/2)+(Math.random()>.5?1:0)))];
+  const def=Math.round((3+floor*1.8)*rar.mult*(1+(floor-1)*.24)*(1+(lv-1)*.17)),hp=Math.round((12+floor*8)*rar.mult*(1+(lv-1)*.17));
+  return{id:uid(),kind:'armor',name:`${['Worn','Sturdy','Blessed','Phantom','Sovereign'][ri]} ${base}`,rarity:rar.key,rarityLabel:rar.label,rarityCls:rar.cls,level:lv,floorFound:floor,def,hp,price:Math.round((30+lv*12+floor*16)*rar.priceMult),desc:`Lv.${lv} Armor. +${def} DEF, +${hp} Max HP.`};
+}
+function generateHealingItem(floor,lv){
+  const t=Math.min(3,Math.max(1,Math.ceil(floor/2)+(Math.random()<.25?1:0)));
+  const d=[null,{name:'Minor Healing Potion',rarity:'common',heal:42+lv*7,price:24},{name:'Greater Crimson Vial',rarity:'uncommon',heal:85+lv*11,price:52},{name:'Elixir of Renewal',rarity:'rare',heal:165+lv*16,price:95}][t];
+  const r=RARITIES.find(x=>x.key===d.rarity);
+  return{id:uid(),kind:'healing',name:d.name,rarity:r.key,rarityLabel:r.label,rarityCls:r.cls,heal:d.heal,price:d.price,qty:1,desc:`Restores ${d.heal} HP. Usable in combat & exploration.`};
+}
+function generateStoreOrLootItem(fl,lv,cls,luk,isLuck,forceEq=false){
+  const eq=forceEq?100:Math.min(48,22+luk*.9+(isLuck?8:0)+(fl-1)*3);
+  return Math.random()*100<eq?(Math.random()<.56?generateWeapon(fl,lv,cls,luk,isLuck):generateArmor(fl,lv,luk,isLuck)):generateHealingItem(fl,lv);
+}
+function generateFloorBuffs(cls){
+  const p={
+    melee:[{name:'Titan Strength',effect:{atkPct:.16},desc:'+16% ATK on this floor.'},{name:'Iron Bulwark',effect:{defPct:.24},desc:'+24% DEF on this floor.'},{name:'Vampiric Edge',effect:{lifesteal:.10},desc:'Heal 10% dmg dealt.'},{name:'Warlord Vigor',effect:{hpPct:.22},desc:'+22% Max HP & heal.'},{name:'Savage Momentum',effect:{critBonus:12},desc:'+12% Crit Chance.'},{name:'Stone Skin',effect:{dmgRed:.12},desc:'Take 12% less dmg.'},{name:'Battle Cry',effect:{startCharge:3},desc:'Start fights with +3 Charge.'}],
+    ranged:[{name:'Eagle Eye',effect:{critBonus:14},desc:'+14% Crit Chance.'},{name:'Windstride',effect:{evadeBonus:12},desc:'+12% Evasion.'},{name:'Piercing Quiver',effect:{atkPct:.15},desc:'+15% ATK.'},{name:'Lethal Precision',effect:{critDmgBonus:.30},desc:'+30% Crit Damage.'},{name:'Scout Vitality',effect:{hpPct:.18},desc:'+18% Max HP & heal.'},{name:'Quick Reflex',effect:{startCharge:3},desc:'Start fights with +3 Charge.'},{name:'Hunter Recovery',effect:{postHeal:.10},desc:'Heal 10% HP after battle.'}],
+    magic:[{name:'Arcane Surge',effect:{atkPct:.18},desc:'+18% Spell Power.'},{name:'Astral Barrier',effect:{startShield:.22},desc:'Start fights with 22% Shield.'},{name:'Mana Font',effect:{startCharge:4},desc:'Start fights with +4 Charge.'},{name:'Pyromancer Spark',effect:{burnChance:.30},desc:'30% Burn chance.'},{name:'Runic Ward',effect:{dmgRed:.14},desc:'Take 14% less dmg.'},{name:'Spellweaver Crit',effect:{critBonus:12},desc:'+12% Crit Chance.'},{name:'Soul Mend',effect:{postHeal:.12},desc:'Heal 12% HP after battle.'}]
+  };
+  return[...p[cls]].sort(()=>Math.random()-.5).slice(0,5).map(b=>({...b,id:uid()}));
+}
+function generateSkillDraft18(cls,lv){
+  const W={melee:['Crimson','Iron','Shatter','Vanguard','Savage','Titan','Blade','Valor','Crushing','Rending'],ranged:['Phantom','Wind','Falcon','Shadow','Viper','Gale','Piercing','Starfall','Deadly','Swift'],magic:['Astral','Pyro','Frost','Void','Storm','Runic','Solar','Aether','Tempest','Eldritch']}[cls];
+  const V={melee:['Slash','Cleave','Smash','Strike','Wave'],ranged:['Shot','Volley','Snipe','Barrage','Dart'],magic:['Bolt','Nova','Lance','Pulse','Beam']}[cls];
+  const norm=[];
+  for(let i=0;i<10;i++){
+    const sk={id:uid(),type:'normal',name:`${W[i]} ${V[i%5]}`,acc:randInt(91,98),mult:1.2,fx:cls==='melee'?(i%5===4?'wave':'slash'):cls==='ranged'?'shot':(i%2?'fire':'arcane')};
+    if(cls==='melee'&&i%5===4)sk.ranged=true;
+    const v=i%5;
+    if(v===0){sk.mult=+(1.28+Math.random()*.25).toFixed(2);sk.critBonus=randInt(8,18);sk.desc=`${Math.round(sk.mult*100)}% dmg, +${sk.critBonus}% Crit.`;}
+    else if(v===1){sk.hits=2;sk.mult=+(0.68+Math.random()*.12).toFixed(2);sk.desc=`Hits 2x for ${Math.round(sk.mult*100)}%. Extra Charge!`;}
+    else if(v===2){sk.mult=+(1.15+Math.random()*.2).toFixed(2);sk.debuffDef=.28;sk.desc=`${Math.round(sk.mult*100)}% dmg, -28% DEF (2t).`;}
+    else if(v===3){sk.mult=+(1.12+Math.random()*.22).toFixed(2);sk.lifesteal=.25;sk.desc=`${Math.round(sk.mult*100)}% dmg & 25% Lifesteal.`;}
+    else{sk.mult=+(1.14+Math.random()*.2).toFixed(2);sk.burn=2;sk.desc=`${Math.round(sk.mult*100)}% dmg${sk.ranged?' (Ranged!)':''} + Burn (2t).`;}
+    norm.push(sk);
+  }
+  const pas={
+    melee:[{name:'Berserk Heart',stat:{atkPct:.12},desc:'Passive: +12% ATK.'},{name:'Plate Mastery',stat:{defPct:.16},desc:'Passive: +16% DEF.'},{name:'Juggernaut Vigor',stat:{hpFlat:25+lv*3},desc:`Passive: +${25+lv*3} Max HP.`},{name:'Executioner Edge',stat:{critBonus:8},desc:'Passive: +8% Crit.'},{name:'Siphoning Steel',stat:{lifesteal:.06},desc:'Passive: 6% Lifesteal.'}],
+    ranged:[{name:'Keen Sight',stat:{critBonus:10},desc:'Passive: +10% Crit.'},{name:'Acrobatics',stat:{evadeBonus:8},desc:'Passive: +8% Evasion.'},{name:'Bowcraft',stat:{atkPct:.11},desc:'Passive: +11% ATK.'},{name:'Heartseeker',stat:{critDmgBonus:.22},desc:'Passive: +22% Crit Dmg.'},{name:'Ranger Resilience',stat:{hpFlat:20+lv*3},desc:`Passive: +${20+lv*3} Max HP.`}],
+    magic:[{name:'Arcane Amp',stat:{atkPct:.13},desc:'Passive: +13% Spell Power.'},{name:'Rune Shielding',stat:{startShield:.14},desc:'Passive: +14% Start Shield.'},{name:'Crystal Mind',stat:{critBonus:9},desc:'Passive: +9% Crit.'},{name:'Ward Mastery',stat:{defPct:.14},desc:'Passive: +14% DEF.'},{name:'Vital Infusion',stat:{hpFlat:22+lv*3},desc:`Passive: +${22+lv*3} Max HP.`}]
+  }[cls].map(p=>({id:uid(),type:'passive',...p}));
+  const chg=[
+    {id:uid(),type:'charged',name:`${pick(W)} Surge`,cost:5,mult:1.45,acc:100,shieldPct:.18,fx:cls==='melee'?'whirl':cls==='ranged'?'snipe':'nova',desc:'Charged (5): 145% dmg & +18% Shield.'},
+    {id:uid(),type:'charged',name:`${pick(W)} Tempest`,cost:7,mult:2.15,acc:100,critBonus:25,fx:cls==='melee'?'whirl':cls==='ranged'?'snipe':'beam',desc:'Charged (7): 215% strike +25% Crit.'},
+    {id:uid(),type:'charged',name:`${pick(W)} Cataclysm`,cost:10,mult:2.95,acc:100,critBonus:35,healPct:.20,fx:cls==='melee'?'whirl':cls==='ranged'?'snipe':'beam',desc:'Charged Ultimate (10): 295% (+35% Crit) & heal 20%!'}
+  ];
+  return[...norm,...pas,...chg];
+}
+function generateMonster(fl,rank,tmpl,lv){
+  const mini=rank==='miniBoss',boss=rank==='boss',df=getDiffStats(),rm=boss?3.2:mini?2.05:1;
+  const maxHp=Math.round((34+lv*14+fl*8)*rm*(tmpl.kind==='physical'?1.08:.96)*df.enemyHpMult);
+  const atk=Math.round((9+lv*3.1+fl*1.6)*(boss?1.55:mini?1.32:1)*(tmpl.kind==='physical'?1.08:.94)*df.enemyAtkMult);
+  const def=Math.round((2+lv*1.1+fl*.7)*(boss?1.45:mini?1.25:1)*(tmpl.kind==='physical'?1.1:.92)*df.enemyDefMult);
+  const sc=boss?5:mini?randInt(3,4):randInt(2,3),eb=tmpl.kind==='elemental'?1.12:1;
+  const pool=tmpl.kind==='physical'?[{name:'Savage Strike',mult:1,effect:null},{name:'Crushing Blow',mult:1.28,effect:'defDown'},{name:'Frenzy Rend',mult:1.15,effect:'bleed'},{name:'Guard Stance',mult:.65,effect:'selfDef'},{name:'Cataclysmic Slam',mult:1.55,effect:'heavy'}]:[{name:'Elemental Bolt',mult:1.05*eb,effect:null},{name:'Scorching Wave',mult:1.22*eb,effect:'burn'},{name:'Arcane Drain',mult:1.10*eb,effect:'drain'},{name:'Void Pulse',mult:1.32*eb,effect:'defDown'},{name:'Abyssal Eclipse',mult:1.60*eb,effect:'burn'}];
+  return{id:uid(),name:tmpl.name,sprite:tmpl.sprite,kind:tmpl.kind,rank,level:lv,maxHp,hp:maxHp,atk,def,passive:pick(MONSTER_PASSIVES[tmpl.kind]),skills:pool.slice(0,sc),xp:Math.round((16+lv*7)*(boss?6:mini?3.2:1)*df.rewardMult),gold:Math.round((10+lv*4)*(boss?6:mini?2.8:1)*df.rewardMult)};
+}
+
+/* 4. STATE & PERSISTENCE */
+const STORAGE_KEY='abyssal_crypt_save_v2';
+let state={activeHeroId:'main_hero',heroes:{},unlockedRecruits:[],recruitedIds:[],clearedDungeons:[],inventory:[],storeStock:[],difficulty:1};
+const getActiveHero=()=>state.heroes[state.activeHeroId]||Object.values(state.heroes)[0];
+const syncGold=(g)=>{Object.values(state.heroes).forEach(h=>{h.gold=g;});};
+const saveGame=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}};
+const loadGame=()=>{try{const r=localStorage.getItem(STORAGE_KEY);if(r){const p=JSON.parse(r);if(p&&p.heroes&&p.activeHeroId){state=p;return true;}}}catch(e){}return false;};
+
+function createHeroObject(name,stats){
+  const{str,dex,int,luk}=stats,mx=Math.max(str,dex,int,luk);
+  let cls='melee',isLuck=false;
+  if(luk===mx){isLuck=true;cls=pick(['melee','ranged','magic']);}
+  else if(str===mx)cls='melee';else if(dex===mx)cls='ranged';else cls='magic';
+  const h={id:'main_hero',name:name.trim()||'Aldric',titleRole:'Wanderer',heroClass:cls,sprite:`hero_${cls}`,isLuckChosen:isLuck,level:1,totalLevelUps:0,xp:0,xpNext:xpForNextLevel(1),gold:95,stats:{...stats},unspentPoints:0,pendingSkillDrafts:0,passive:pick(CLASS_PASSIVES[cls]),extraPassives:[],skills:[...STARTER_SKILLS[cls].normal,...STARTER_SKILLS[cls].charged],weapon:generateWeapon(1,1,cls,luk,isLuck,0),armor:generateArmor(1,1,luk,isLuck,0),hp:100};
+  h.hp=computeHeroDerived(h).maxHp;return h;
+}
+function createRecruitedHeroAtLv1(dg){
+  const r=dg.recruit,c=r.baseClass,st=c==='melee'?{str:7,dex:3,int:2,luk:3}:c==='ranged'?{str:2,dex:7,int:2,luk:4}:{str:2,dex:3,int:7,luk:3};
+  const h={id:r.id,name:r.name,titleRole:r.title,heroClass:c,sprite:r.sprite,isLuckChosen:false,level:1,totalLevelUps:0,xp:0,xpNext:xpForNextLevel(1),gold:getActiveHero()?.gold||100,stats:st,unspentPoints:0,pendingSkillDrafts:0,passive:{...r.passive},extraPassives:[],skills:[...STARTER_SKILLS[c].normal,{...r.skill},...STARTER_SKILLS[c].charged],weapon:generateWeapon(1,1,c,st.luk,false,1,r.weaponName),armor:generateArmor(1,1,st.luk,false,1),hp:100};
+  h.hp=computeHeroDerived(h).maxHp;return h;
+}
+function computeHeroDerived(hero,fb=null){
+  const s={...hero.stats};if(hero.weapon?.bonusStat)Object.entries(hero.weapon.bonusStat).forEach(([k,v])=>{s[k]=(s[k]||0)+v;});
+  let maxHp=75+hero.level*16+s.str*3+(hero.armor?hero.armor.hp:0);
+  let atk=8+hero.level*2.4+(hero.weapon?hero.weapon.atk:0)+(hero.heroClass==='melee'?s.str*1.9+s.dex*.4:hero.heroClass==='ranged'?s.dex*1.9+s.str*.4:s.int*2+s.luk*.3);
+  let def=3+hero.level*1.1+s.str*.45+s.int*.2+(hero.armor?hero.armor.def:0);
+  let crit=5+s.luk*1.15+(hero.weapon?hero.weapon.crit:0),acc=91+s.dex*.5,evade=hero.heroClass==='ranged'?Math.min(25,s.dex*.55):Math.min(14,s.dex*.25);
+  let critMult=1.75+s.luk*.008,lifesteal=0,dmgRed=0,startShield=0,startCharge=0,postHeal=0,burnChance=0,chargeDiscount=0;
+  const pid=hero.passive.id;
+  if(pid==='mp1'){def*=1.18;maxHp+=15;}else if(pid==='mp2'){atk*=1.12;crit+=5;}else if(pid==='mp3')lifesteal+=.06;else if(pid==='mp4'){maxHp+=25;dmgRed+=.12;}
+  else if(pid==='rp1'){acc+=8;crit+=10;}else if(pid==='rp2'){evade+=10;atk*=1.10;}else if(pid==='rp4'){critMult+=.12;atk*=1.05;}
+  else if(pid==='ap1')startShield+=.22;else if(pid==='ap2'){atk*=1.15;burnChance+=.08;}else if(pid==='ap3')chargeDiscount+=1;
+  else if(pid==='uc_city'){crit+=12;atk*=1.10;}else if(pid==='uc_crypt'){def*=1.20;maxHp+=20;}else if(pid==='uc_forest'){evade+=12;acc+=10;}
+  else if(pid==='uc_swamp')burnChance+=.25;else if(pid==='uc_cem')lifesteal+=.10;else if(pid==='uc_castle'){def*=1.15;atk*=1.10;}
+  else if(pid==='uc_lab'){crit+=12;critMult+=.18;}else if(pid==='uc_sea'){evade+=10;atk*=1.15;}else if(pid==='uc_ruins'){evade+=14;crit+=10;}
+  else if(pid==='uc_hell'){atk*=1.18;crit+=10;}else if(pid==='uc_heaven'){startShield+=.28;atk*=1.15;}
+  (hero.extraPassives||[]).forEach(p=>{const st=p.stat||{};if(st.atkPct)atk*=1+st.atkPct;if(st.defPct)def*=1+st.defPct;if(st.hpFlat)maxHp+=st.hpFlat;if(st.critBonus)crit+=st.critBonus;if(st.evadeBonus)evade+=st.evadeBonus;if(st.critDmgBonus)critMult+=st.critDmgBonus;if(st.lifesteal)lifesteal+=st.lifesteal;if(st.startShield)startShield+=st.startShield;});
+  if(fb?.effect){const e=fb.effect;if(e.atkPct)atk*=1+e.atkPct;if(e.defPct)def*=1+e.defPct;if(e.hpPct)maxHp*=1+e.hpPct;if(e.critBonus)crit+=e.critBonus;if(e.evadeBonus)evade+=e.evadeBonus;if(e.critDmgBonus)critMult+=e.critDmgBonus;if(e.lifesteal)lifesteal+=e.lifesteal;if(e.dmgRed)dmgRed+=e.dmgRed;if(e.startShield)startShield+=e.startShield;if(e.startCharge)startCharge+=e.startCharge;if(e.postHeal)postHeal+=e.postHeal;if(e.burnChance)burnChance+=e.burnChance;}
+  return{maxHp:Math.round(maxHp),atk:Math.round(atk),def:Math.round(def),crit:Math.min(75,Math.round(crit)),acc:Math.min(100,Math.round(acc)),evade:Math.min(40,Math.round(evade)),critMult,lifesteal,dmgRed:Math.min(.45,dmgRed),startShield,startCharge,postHeal,burnChance,chargeDiscount,range:CLASS_INFO[hero.heroClass].range,effectiveStats:s};
+}
+function refreshStoreStock(){const h=getActiveHero();if(!h)return;const fl=Math.max(1,state.clearedDungeons.length+1);state.storeStock=Array.from({length:8},()=>generateStoreOrLootItem(fl,h.level,h.heroClass,h.stats.luk,h.isLuckChosen));saveGame();}
+function addItemToInventory(it){if(it.kind==='healing'){const ex=state.inventory.find(i=>i.kind==='healing'&&i.name===it.name&&i.heal===it.heal);if(ex){ex.qty=(ex.qty||1)+(it.qty||1);return;}}state.inventory.push(it);}
+
+/* 5. SCREENS & MODAL */
+const Screens={active:'title',show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id+'-screen').classList.add('active');this.active=id;Dungeon.keys={};}};
+const Modal={
+  el:document.getElementById('modal-backdrop'),card:document.getElementById('modal-card'),title:document.getElementById('modal-title'),body:document.getElementById('modal-body'),foot:document.getElementById('modal-foot'),closeBtn:document.getElementById('modal-close'),locked:false,
+  open({title,bodyHTML='',footHTML='',wide=false,narrow=false,locked=false,onOpen=null}){
+    this.locked=locked;this.card.className='jrpg-box modal-card'+(wide?' wide':narrow?' narrow':'');
+    this.title.textContent=title;this.body.innerHTML=bodyHTML;this.foot.innerHTML=footHTML;
+    this.closeBtn.style.display=locked?'none':'inline-block';this.el.classList.add('open');if(onOpen)onOpen(this.body,this.foot);
+  },
+  close(){if(!this.locked)this.el.classList.remove('open');},
+  forceClose(){this.locked=false;this.el.classList.remove('open');}
+};
+Modal.closeBtn.addEventListener('click',()=>{AudioFX.click();Modal.close();});
+
+/* 6. CHARACTER CREATION, STATS & SKILL DRAFT */
+function openCharacterCreationModal(canCancel=false){
+  let draftName='Aldric',stats={str:6,dex:4,int:3,luk:2},rem=0;
+  const pc=()=>{const m=Math.max(stats.str,stats.dex,stats.int,stats.luk);if(stats.luk===m)return{l:'LUCK -> Random Class + Bonus Loot',c:'badge-luck'};if(stats.str===m)return{l:'MELEE (Range 1 • STR)',c:'badge-melee'};if(stats.dex===m)return{l:'RANGED (Range 5 • DEX)',c:'badge-ranged'};return{l:'MAGIC (Range 3 • INT)',c:'badge-magic'};};
+  const render=()=>{
+    const p=pc();
+    Modal.open({title:'Create Your Main Hero (15 Starting Points)',narrow:true,locked:!canCancel,
+      bodyHTML:`<div><label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:5px;">HERO NAME</label><input type="text" id="cc-name" maxlength="18" value="${draftName}"/></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;">Remaining: <strong style="color:var(--gold);">${rem}</strong> / 15</span><span class="badge ${p.c}">${p.l}</span></div>
+        ${[['str','Strength (STR)','Melee • +HP, DEF & ATK'],['dex','Dexterity (DEX)','Ranged (5 tiles) • +ATK, ACC & Evade'],['int','Intelligence (INT)','Magic (3 tiles) • +Spell Power'],['luk','Luck (LUK)','Random Class + Better Loot • +Crit & Gold']].map(([k,l,s])=>`<div class="stat-alloc-row"><div><strong style="font-size:13px;">${l}</strong><div style="font-size:11px;color:var(--text-muted);">${s}</div></div><div class="stat-alloc-btns"><button class="cc-dec" data-k="${k}" ${stats[k]<=0?'disabled':''}>-</button><strong style="width:28px;text-align:center;">${stats[k]}</strong><button class="cc-inc" data-k="${k}" ${rem<=0?'disabled':''}>+</button></div></div>`).join('')}`,
+      footHTML:`${canCancel?'<button id="cc-cancel">Cancel</button>':''}<button id="cc-reset">Reset</button><button id="cc-confirm" class="primary" ${rem!==0?'disabled':''}>Confirm Hero</button>`,
+      onOpen:(b,f)=>{
+        b.querySelector('#cc-name').addEventListener('input',e=>{draftName=e.target.value;});
+        b.querySelectorAll('.cc-inc').forEach(x=>x.onclick=()=>{AudioFX.click();if(rem>0){stats[x.dataset.k]++;rem--;render();}});
+        b.querySelectorAll('.cc-dec').forEach(x=>x.onclick=()=>{AudioFX.click();if(stats[x.dataset.k]>0){stats[x.dataset.k]--;rem++;render();}});
+        f.querySelector('#cc-reset').onclick=()=>{AudioFX.click();stats={str:0,dex:0,int:0,luk:0};rem=15;render();};
+        if(canCancel)f.querySelector('#cc-cancel').onclick=()=>{AudioFX.click();Modal.forceClose();};
+        f.querySelector('#cc-confirm').onclick=()=>{
+          if(rem!==0)return;AudioFX.levelUp();
+          state={activeHeroId:'main_hero',heroes:{main_hero:createHeroObject(draftName,stats)},unlockedRecruits:[],recruitedIds:[],clearedDungeons:[],inventory:[],storeStock:[],difficulty:1};
+          for(let i=0;i<3;i++)addItemToInventory(generateHealingItem(1,1));
+          refreshStoreStock();saveGame();Modal.forceClose();renderTitleScreen();
+        };
+      }
+    });
+  };
+  render();
+}
+function openStatDistributionModal(onDone=null){
+  const h=getActiveHero();if(!h||h.unspentPoints<=0){if(onDone)onDone();return;}
+  const snap={...h.stats},sp=h.unspentPoints;let ts={...h.stats},tp=h.unspentPoints;
+  const render=()=>Modal.open({title:`Level Up! Distribute Stat Points (${tp} Left)`,narrow:true,locked:true,
+    bodyHTML:`<div class="body-text" style="color:var(--text-main);">You have <strong style="color:var(--gold);">${tp}</strong> unspent points. Use <b>Reset</b> to undo or <b>Confirm</b> to apply.</div>
+      ${[['str','Strength (STR)'],['dex','Dexterity (DEX)'],['int','Intelligence (INT)'],['luk','Luck (LUK)']].map(([k,n])=>`<div class="stat-alloc-row"><div><strong>${n}</strong><span style="font-size:12px;color:var(--uncommon);margin-left:6px;">${ts[k]-snap[k]>0?'+'+(ts[k]-snap[k]):''}</span></div><div class="stat-alloc-btns"><button class="sd-dec" data-k="${k}" ${ts[k]<=snap[k]?'disabled':''}>-</button><strong style="width:30px;text-align:center;">${ts[k]}</strong><button class="sd-inc" data-k="${k}" ${tp<=0?'disabled':''}>+</button></div></div>`).join('')}`,
+    footHTML:`<button id="sd-reset">Reset</button><button id="sd-confirm" class="primary" ${tp===sp?'disabled':''}>Confirm</button>`,
+    onOpen:(b,f)=>{
+      b.querySelectorAll('.sd-inc').forEach(x=>x.onclick=()=>{AudioFX.click();if(tp>0){ts[x.dataset.k]++;tp--;render();}});
+      b.querySelectorAll('.sd-dec').forEach(x=>x.onclick=()=>{AudioFX.click();const k=x.dataset.k;if(ts[k]>snap[k]){ts[k]--;tp++;render();}});
+      f.querySelector('#sd-reset').onclick=()=>{AudioFX.click();ts={...snap};tp=sp;render();};
+      f.querySelector('#sd-confirm').onclick=()=>{
+        AudioFX.heal();const om=computeHeroDerived(h,Dungeon.floorBuff).maxHp;h.stats={...ts};h.unspentPoints=tp;
+        const nm=computeHeroDerived(h,Dungeon.floorBuff).maxHp;h.hp=Math.min(nm,h.hp+Math.max(0,nm-om));
+        saveGame();Modal.forceClose();renderTitleScreen();if(Screens.active==='explore')updateExploreHUD();if(onDone)onDone();
+      };
+    }
+  });
+  render();
+}
+function openSkillDraftModal(onDone=null){
+  const h=getActiveHero();if(!h||h.pendingSkillDrafts<=0){if(onDone)onDone();return;}
+  const pool=generateSkillDraft18(h.heroClass,h.level),sel=new Set();let flt='all';
+  const render=()=>{
+    const vis=pool.filter(s=>flt==='all'||s.type===flt);
+    Modal.open({title:`Skill Mastery Draft — Choose 3 of 18 (${sel.size}/3 Selected)`,wide:true,locked:true,
+      bodyHTML:`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div class="body-text" style="color:var(--text-main);">Pick <b>3</b> from <b>10 Normal</b>, <b>5 Passive</b>, and <b>3 Charged</b> skills!</div>
+        <div class="filter-row">${[['all','All (18)'],['normal','Normal (10)'],['passive','Passive (5)'],['charged','Charged (3)']].map(([k,l])=>`<button class="df-tab ${flt===k?'active':''}" data-f="${k}">${l}</button>`).join('')}</div></div>
+        <div class="grid-3">${vis.map(sk=>{const c=sk.type==='normal'?'#ff9c7a':sk.type==='passive'?'#ffd452':'#4de1ff';return`<div class="card draft-card ${sel.has(sk.id)?'selected':''}" data-id="${sk.id}" style="cursor:pointer;"><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:13px;">${sk.name}</strong><span class="badge" style="color:${c};">${sk.type.toUpperCase()}</span></div><div class="body-text">${sk.desc}</div></div>`;}).join('')}</div>`,
+      footHTML:`<button id="df-clear">Clear</button><button id="df-confirm" class="primary" ${sel.size!==3?'disabled':''}>Learn Selected (3)</button>`,
+      onOpen:(b,f)=>{
+        b.querySelectorAll('.df-tab').forEach(x=>x.onclick=()=>{AudioFX.click();flt=x.dataset.f;render();});
+        b.querySelectorAll('.draft-card').forEach(x=>x.onclick=()=>{AudioFX.click();const id=x.dataset.id;if(sel.has(id))sel.delete(id);else if(sel.size<3)sel.add(id);render();});
+        f.querySelector('#df-clear').onclick=()=>{AudioFX.click();sel.clear();render();};
+        f.querySelector('#df-confirm').onclick=()=>{
+          if(sel.size!==3)return;AudioFX.levelUp();
+          pool.filter(s=>sel.has(s.id)).forEach(sk=>{if(sk.type==='passive')h.extraPassives.push(sk);else h.skills.push(sk);});
+          h.pendingSkillDrafts=Math.max(0,h.pendingSkillDrafts-1);h.hp=Math.min(computeHeroDerived(h,Dungeon.floorBuff).maxHp,h.hp+20);
+          saveGame();Modal.forceClose();renderTitleScreen();
+          if(h.pendingSkillDrafts>0)openSkillDraftModal(onDone);else if(onDone)onDone();
+        };
+      }
+    });
+  };
+  render();
+}
+
+/* 7. BAG, STORE, CHARACTERS (WITH DUEL), DUNGEONS & CHANGELOG */
+function openEquipmentInventoryModal(inExp=false){
+  const h=getActiveHero();let tab='all';
+  const render=()=>{
+    const items=state.inventory.filter(i=>tab==='all'||i.kind===tab),d=computeHeroDerived(h,inExp?Dungeon.floorBuff:null);
+    Modal.open({title:inExp?'Exploration Bag & Equipment':'Equipment & Shared Inventory',wide:true,
+      bodyHTML:`<div class="grid-2"><div class="card"><strong style="color:var(--gold);font-size:13px;">WEAPON (${CLASS_INFO[h.heroClass].name})</strong>${h.weapon?`<div class="${h.weapon.rarityCls}"><b>${h.weapon.name}</b></div><div class="body-text">${h.weapon.desc}</div>`:'<div class="body-text">None</div>'}</div>
+        <div class="card"><strong style="color:var(--gold);font-size:13px;">ARMOR</strong>${h.armor?`<div class="${h.armor.rarityCls}"><b>${h.armor.name}</b></div><div class="body-text">${h.armor.desc}</div>`:'<div class="body-text">None</div>'}</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div class="filter-row">${[['all','All'],['weapon','Weapons'],['armor','Armors'],['healing','Healing']].map(([t,l])=>`<button class="inv-tab ${tab===t?'active':''}" data-t="${t}">${l}</button>`).join('')}</div>
+          <div style="font-size:12px;color:var(--text-muted);">HP: <b style="color:var(--hp-green);">${h.hp}/${d.maxHp}</b> &bull; ATK: <b>${d.atk}</b> &bull; DEF: <b>${d.def}</b> &bull; Gold: <b style="color:var(--gold);">${h.gold}g</b></div>
+        </div>
+        <div class="grid-3">${items.length===0?'<div class="body-text">Empty.</div>':items.map(it=>{
+          const ok=it.kind!=='weapon'||it.classReq===h.heroClass;
+          return`<div class="card"><div style="display:flex;justify-content:space-between;"><strong class="${it.rarityCls}" style="font-size:13px;">${it.name}${it.qty>1?` x${it.qty}`:''}</strong><span style="font-size:11px;color:var(--gold);">${Math.floor(it.price/2)}g sell</span></div>
+          <div class="body-text">${it.desc}</div><div style="display:flex;gap:6px;margin-top:auto;">
+          ${it.kind==='healing'?`<button class="inv-use primary" data-id="${it.id}" style="flex:1;font-size:11px;" ${h.hp>=d.maxHp?'disabled':''}>Use (+${it.heal})</button>`:`<button class="inv-eq primary" data-id="${it.id}" style="flex:1;font-size:11px;" ${!ok?'disabled':''}>${ok?'Equip':'Wrong Class'}</button>`}
+          <button class="inv-drop danger" data-id="${it.id}" style="font-size:11px;">Drop</button></div></div>`;
+        }).join('')}</div>`,
+      footHTML:`<button id="inv-done">Close</button>`,
+      onOpen:(b,f)=>{
+        b.querySelectorAll('.inv-tab').forEach(x=>x.onclick=()=>{AudioFX.click();tab=x.dataset.t;render();});
+        b.querySelectorAll('.inv-eq').forEach(x=>x.onclick=()=>{AudioFX.click();const i=state.inventory.findIndex(z=>z.id===x.dataset.id);if(i<0)return;const it=state.inventory.splice(i,1)[0];if(it.kind==='weapon'){if(h.weapon)state.inventory.push(h.weapon);h.weapon=it;}else{if(h.armor)state.inventory.push(h.armor);h.armor=it;}h.hp=Math.min(computeHeroDerived(h,inExp?Dungeon.floorBuff:null).maxHp,h.hp);saveGame();render();renderTitleScreen();if(inExp)updateExploreHUD();});
+        b.querySelectorAll('.inv-use').forEach(x=>x.onclick=()=>{const i=state.inventory.findIndex(z=>z.id===x.dataset.id);if(i<0)return;const it=state.inventory[i],nd=computeHeroDerived(h,inExp?Dungeon.floorBuff:null);if(h.hp>=nd.maxHp)return;AudioFX.heal();h.hp=Math.min(nd.maxHp,h.hp+it.heal);if((it.qty||1)>1)it.qty--;else state.inventory.splice(i,1);saveGame();render();renderTitleScreen();if(inExp)updateExploreHUD();});
+        b.querySelectorAll('.inv-drop').forEach(x=>x.onclick=()=>{AudioFX.click();const i=state.inventory.findIndex(z=>z.id===x.dataset.id);if(i>=0)state.inventory.splice(i,1);saveGame();render();renderTitleScreen();});
+        f.querySelector('#inv-done').onclick=()=>{AudioFX.click();Modal.close();};
+      }
+    });
+  };
+  render();
+}
+function openStoreModal(){
+  const h=getActiveHero();if(!state.storeStock||!state.storeStock.length)refreshStoreStock();let mode='buy';
+  const render=()=>Modal.open({title:`Merchant Store — Gold: ${h.gold}g`,wide:true,
+    bodyHTML:`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div class="filter-row"><button class="st-mode ${mode==='buy'?'active':''}" data-m="buy">🛒 Buy</button><button class="st-mode ${mode==='sell'?'active':''}" data-m="sell">💰 Sell (50%)</button></div>
+      ${mode==='buy'?`<button id="st-reroll" style="font-size:11px;" ${h.gold<15?'disabled':''}>🎲 Restock (15g)</button>`:''}</div>
+      <div class="grid-3">${mode==='buy'
+        ?(state.storeStock.length===0?'<div class="body-text">Sold out!</div>':state.storeStock.map(it=>`<div class="card"><strong class="${it.rarityCls}" style="font-size:13px;">${it.name}</strong><div class="body-text">${it.desc}</div><button class="st-buy primary" data-id="${it.id}" style="margin-top:auto;" ${h.gold<it.price?'disabled':''}>Buy (${it.price}g)</button></div>`).join(''))
+        :(state.inventory.length===0?'<div class="body-text">Nothing to sell.</div>':state.inventory.map(it=>`<div class="card"><strong class="${it.rarityCls}" style="font-size:13px;">${it.name}${it.qty>1?` x${it.qty}`:''}</strong><div class="body-text">${it.desc}</div><button class="st-sell primary" data-id="${it.id}" style="margin-top:auto;">Sell 1 (+${Math.max(1,Math.floor(it.price/2))}g)</button></div>`).join(''))
+      }</div>`,
+    footHTML:`<button id="st-close">Leave Store</button>`,
+    onOpen:(b,f)=>{
+      b.querySelectorAll('.st-mode').forEach(x=>x.onclick=()=>{AudioFX.click();mode=x.dataset.m;render();});
+      const rr=b.querySelector('#st-reroll');if(rr)rr.onclick=()=>{if(h.gold<15)return;AudioFX.click();syncGold(h.gold-15);refreshStoreStock();render();renderTitleScreen();};
+      b.querySelectorAll('.st-buy').forEach(x=>x.onclick=()=>{const i=state.storeStock.findIndex(z=>z.id===x.dataset.id);if(i<0)return;const it=state.storeStock[i];if(h.gold<it.price)return;AudioFX.loot();syncGold(h.gold-it.price);state.storeStock.splice(i,1);addItemToInventory(it);saveGame();render();renderTitleScreen();});
+      b.querySelectorAll('.st-sell').forEach(x=>x.onclick=()=>{const i=state.inventory.findIndex(z=>z.id===x.dataset.id);if(i<0)return;const it=state.inventory[i],sv=Math.max(1,Math.floor(it.price/2));AudioFX.loot();syncGold(h.gold+sv);if((it.qty||1)>1)it.qty--;else state.inventory.splice(i,1);saveGame();render();renderTitleScreen();});
+      f.querySelector('#st-close').onclick=()=>{AudioFX.click();Modal.close();};
+    }
+  });
+  render();
+}
+function startRecruitDuel(dg){
+  const p=getActiveHero(),pd=computeHeroDerived(p),r=dg.recruit,extra=Math.max(1,p.skills.length-3);
+  const pool=generateSkillDraft18(r.baseClass,p.level).filter(s=>s.type!=='passive');
+  const skills=[r.skill,...pool.slice(0,Math.min(4,extra))];
+  const pSum=p.stats.str+p.stats.dex+p.stats.int+p.stats.luk,sc=1+(p.level-1)*.12+pSum*.015;
+  const rival={id:r.id,name:`${r.name}, ${r.title}`,sprite:r.sprite,kind:r.baseClass==='magic'?'elemental':'physical',rank:'boss',level:p.level,maxHp:Math.round(pd.maxHp*1.45),hp:Math.round(pd.maxHp*1.45),atk:Math.round(pd.atk*.95+sc*2),def:Math.round(pd.def*.95+p.level),passive:r.passive,skills:skills.map(s=>({name:s.name,mult:s.mult||1.15,effect:s.burn?'burn':s.debuffDef?'defDown':null})),xp:60+p.level*25,gold:80+p.level*15,isRecruitDuel:true,recruitDungeon:dg};
+  Modal.forceClose();Dungeon.charge=0;Dungeon.floorBuff=null;Dungeon.floorIdx=0;Dungeon.dungeon=dg;Combat.start(rival);
+}
+function openChooseCharacterModal(){
+  const active=getActiveHero(),main=state.heroes['main_hero'];
+  const cards=[
+    {id:'main_hero',unlocked:true,recruited:true,name:main.name,role:`${CLASS_INFO[main.heroClass].name} • Lv.${main.level}`,sprite:main.sprite,desc:`Main Hero (${main.passive.name})`,dg:null},
+    ...DUNGEONS.map(dg=>{const r=dg.recruit,h=state.heroes[r.id];return{id:r.id,unlocked:state.unlockedRecruits.includes(dg.id),recruited:state.recruitedIds.includes(r.id),dg,name:r.name,role:`${r.title} (${CLASS_INFO[r.baseClass].name})${h?` • Lv.${h.level}`:''}`,sprite:r.sprite,desc:`Passive: ${r.passive.name} (${r.passive.desc}) | Skill: ${r.skill.name} — ${r.skill.desc}`};})
+  ];
+  Modal.open({title:`Choose Character (${1+state.recruitedIds.length} / 12 Recruited)`,wide:true,
+    bodyHTML:`<div class="body-text">Clear a dungeon to unlock its Guardian, then <b>Defeat them in a scaled Duel</b> to recruit them at Level 1!</div>
+      <div class="grid-3">${cards.map(c=>{const act=c.id===state.activeHeroId;return`<div class="card ${act?'selected':''}" style="${!c.unlocked?'opacity:.55;':''}">
+        <div style="display:flex;gap:10px;align-items:center;"><canvas class="char-prev" data-spr="${c.sprite}" width="48" height="48" style="image-rendering:pixelated;background:#0e0c18;border:1px solid var(--border-dim);border-radius:4px;"></canvas>
+        <div><strong style="font-size:13px;color:${c.recruited?'var(--gold)':'var(--text-main)'};">${c.name}</strong><div style="font-size:11px;color:var(--text-muted);">${c.role}</div></div></div>
+        <div class="body-text" style="font-size:16px;">${c.desc}</div>
+        ${c.recruited?`<button class="ch-select primary" data-id="${c.id}" style="margin-top:auto;" ${act?'disabled':''}>${act?'✓ Active Hero':'Set Active'}</button>`:c.unlocked?`<button class="ch-duel cyan" data-dg="${c.dg.id}" style="margin-top:auto;">⚔ Duel to Recruit (Lv.${active.level})</button>`:`<button style="margin-top:auto;" disabled>🔒 Clear ${c.dg.name}</button>`}
+      </div>`;}).join('')}</div>`,
+    footHTML:`<button id="ch-close">Close</button>`,
+    onOpen:(b,f)=>{
+      b.querySelectorAll('.char-prev').forEach(cv=>SpriteEngine.drawFrame(cv.getContext('2d'),cv.dataset.spr,'idle',0,0,0,48));
+      b.querySelectorAll('.ch-select').forEach(x=>x.onclick=()=>{AudioFX.click();state.activeHeroId=x.dataset.id;saveGame();Modal.forceClose();renderTitleScreen();});
+      b.querySelectorAll('.ch-duel').forEach(x=>x.onclick=()=>{AudioFX.click();const dg=DUNGEONS.find(z=>z.id===x.dataset.dg);if(dg)startRecruitDuel(dg);});
+      f.querySelector('#ch-close').onclick=()=>{AudioFX.click();Modal.close();};
+    }
+  });
+}
+function openExploreDungeonSelectModal(){
+  const h=getActiveHero();
+  if(h.unspentPoints>0){openStatDistributionModal(()=>openExploreDungeonSelectModal());return;}
+  if(h.pendingSkillDrafts>0){openSkillDraftModal(()=>openExploreDungeonSelectModal());return;}
+  let selId=DUNGEONS[Math.min(DUNGEONS.length-1,state.clearedDungeons.length)].id;
+  const render=()=>{
+    const dg=DUNGEONS.find(d=>d.id===selId),locked=h.level<dg.reqLevel;
+    Modal.open({title:`Realm Chronicle & Dungeons (${state.clearedDungeons.length} / ${DUNGEONS.length} Cleared)`,wide:true,
+      bodyHTML:`<div class="passive-box"><div class="label">STORY PROLOGUE — ${dg.name.toUpperCase()} (${dg.theme.toUpperCase()})</div><div class="desc">${dg.storyIn}</div></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);">
+          <span>Hero Lv.<b style="color:var(--gold);">${h.level}</b> | Difficulty <b>${getDiffStats().level}/10</b></span>
+          <span>Floors: <b>${dg.floors}</b> | Unlock: <b style="color:var(--charge-cyan);">${dg.recruit.name} (${dg.recruit.title})</b></span>
+        </div>
+        <div class="grid-3">${DUNGEONS.map((d,i)=>{const isS=d.id===selId,isL=h.level<d.reqLevel,isC=state.clearedDungeons.includes(d.id);return`<div class="card dg-card ${isS?'selected':''}" data-id="${d.id}" style="cursor:pointer;${isL?'opacity:.65;':''}">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:12px;color:${isC?'var(--uncommon)':'var(--gold)'};">${i+1}. ${d.name}</strong><span class="badge" style="color:${isL?'#ff766b':'#69e88c'};">Req Lv.${d.reqLevel}</span></div>
+          <div style="font-size:11px;color:var(--text-muted);">${d.theme.toUpperCase()} &bull; ${d.floors} Floors ${isC?'• ✓ CLEARED':''}</div></div>`;}).join('')}</div>`,
+      footHTML:`<button id="ex-cancel">Cancel</button><button id="ex-enter" class="primary" ${locked?'disabled':''}>${locked?`🔒 Requires Lv.${dg.reqLevel}`:`⚔ Enter ${dg.name}`}</button>`,
+      onOpen:(b,f)=>{
+        b.querySelectorAll('.dg-card').forEach(x=>x.onclick=()=>{AudioFX.click();selId=x.dataset.id;render();});
+        f.querySelector('#ex-cancel').onclick=()=>{AudioFX.click();Modal.close();};
+        f.querySelector('#ex-enter').onclick=()=>{if(locked)return;AudioFX.click();Modal.forceClose();Dungeon.startRun(dg);};
+      }
+    });
+  };
+  render();
+}
+function openChangelogModal(){
+  const logs=[
+    {ver:'v2.0 — 11-Realm Saga, Puzzles, Recruits & Full Combat FX',why:'Why needed: Needed deeper progression from City to Heaven, mouse exploration, distinct class attack animations, visible held weapons, difficulty scaling, and file saves.',fix:'Added 11 themed dungeons with level locks & story progression, generative puzzles (Rune Plates & Obelisks), 11 unlockable scaled-duel heroes, 1–10 difficulty slider, JSON export/import, 5/3-tile exploration attacks, held weapon sprites, and Charged Skills.'},
+    {ver:'v1.3.1 — Post-Combat Blackout & Exploration Freeze Fix',why:'Why needed: Returning from Combat could collapse #explore-canvas height and freeze movement.',fix:'Locked #explore-screen and #explore-canvas to full-viewport absolute layout and added Dungeon.resumeAfterCombat().'},
+    {ver:'v1.2 — XP Curve & 3-Level Skill Draft Alignment',why:'Why needed: Steep XP scaling blocked players from reaching multiple 3-of-18 skill drafts.',fix:'Tuned XP curve to 45 * 1.26^(Lv-1) and boosted Mini-Boss/Boss XP.'}
+  ];
+  Modal.open({title:'Changelog & Game Balance Notes',
+    bodyHTML:logs.map(l=>`<div class="card"><strong style="color:var(--gold);font-size:13px;">${l.ver}</strong><div class="body-text" style="color:#ffd28a;">${l.why}</div><div class="body-text" style="color:var(--text-main);">Fix: ${l.fix}</div></div>`).join(''),
+    footHTML:`<button id="cl-close" class="primary">Understood</button>`,onOpen:(b,f)=>{f.querySelector('#cl-close').onclick=()=>{AudioFX.click();Modal.close();};}
+  });
+}
+
+/* 8. DUNGEON EXPLORATION, PUZZLES, MOUSE PATHING & LONG-RANGE ATTACKS */
+const Dungeon={
+  dungeon:DUNGEONS[0],floorIdx:0,map:[],props:[],w:35,h:27,
+  player:{x:2,y:2,px:2,py:2,facingLeft:false,anim:'idle',moveTimer:0},
+  monsters:[],interactibles:[],gateTile:{x:0,y:0},gateLocked:true,exitTile:{x:0,y:0},
+  floorBuff:null,charge:0,keys:{},aiTimer:0,paused:false,stepCooldown:0,pathQueue:[],mapProjectiles:[],selectedTarget:null,
+
+  startRun(dg){
+    this.dungeon=dg;const h=getActiveHero();h.hp=computeHeroDerived(h).maxHp;
+    this.charge=0;this.floorBuff=null;this.keys={};this.stepCooldown=0;this.pathQueue=[];
+    Screens.show('explore');this.loadFloor(0);
+  },
+  resumeAfterCombat(msg){
+    Modal.forceClose();Screens.show('explore');
+    this.keys={};this.stepCooldown=0;this.aiTimer=0;this.pathQueue=[];this.selectedTarget=null;
+    this.player.anim='idle';this.player.moveTimer=0;this.player.px=this.player.x;this.player.py=this.player.y;
+    this.paused=false;updateExploreHUD();if(msg)setExploreLog(msg);
+    requestAnimationFrame(()=>this.render(performance.now()/1000));
+  },
+  loadFloor(idx){
+    this.floorIdx=idx;const dg=this.dungeon;
+    this.w=dg.baseW+idx*5;this.h=dg.baseH+idx*4;this.floorBuff=null;this.pathQueue=[];this.selectedTarget=null;
+    this.buildMap();this.spawnEntities();this.paused=true;updateExploreHUD();
+    setExploreLog(`${dg.name} — Floor ${idx+1}/${dg.floors}. Solve the floor seal & defeat guardians!`);
+    this.openFloorBuffDraft();
+  },
+  buildMap(){
+    const W=this.w,H=this.h,g=Array.from({length:H},()=>Array(W).fill(1)),rooms=[];
+    const carve=(rx,ry,rw,rh)=>{for(let y=ry;y<ry+rh;y++)for(let x=rx;x<rx+rw;x++)if(x>0&&y>0&&x<W-1&&y<H-1)g[y][x]=0;rooms.push({x:rx,y:ry,w:rw,h:rh,cx:Math.floor(rx+rw/2),cy:Math.floor(ry+rh/2)});};
+    carve(2,H-8,6,6);carve(W-10,2,8,8);
+    for(let i=0;i<140&&rooms.length<9+this.floorIdx*3+Math.floor(W/10);i++){
+      const rw=randInt(4,7),rh=randInt(4,6),rx=randInt(2,W-rw-11),ry=randInt(2,H-rh-3);
+      if(!rooms.some(r=>rx<r.x+r.w+2&&rx+rw+2>r.x&&ry<r.y+r.h+2&&ry+rh+2>r.y))carve(rx,ry,rw,rh);
+    }
+    const mr=[rooms[0],...rooms.slice(2)];
+    for(let i=1;i<mr.length;i++){const a=mr[i-1],b=mr[i];let cx=a.cx,cy=a.cy;while(cx!==b.cx){g[cy][cx]=0;if(cy+1<H-1)g[cy+1][cx]=0;cx+=cx<b.cx?1:-1;}while(cy!==b.cy){g[cy][cx]=0;if(cx+1<W-1)g[cy][cx+1]=0;cy+=cy<b.cy?1:-1;}}
+    for(let k=0;k<4&&mr.length>2;k++){const a=pick(mr),b=pick(mr);let cx=a.cx,cy=a.cy;while(cx!==b.cx){g[cy][cx]=0;cx+=cx<b.cx?1:-1;}while(cy!==b.cy){g[cy][cx]=0;cy+=cy<b.cy?1:-1;}}
+    const sc=rooms[1],gs=mr[mr.length-1];let cx=gs.cx,cy=gs.cy;
+    while(cy!==sc.cy){g[cy][cx]=0;cy+=cy<sc.cy?1:-1;}while(cx<sc.x){g[cy][cx]=0;cx++;}
+    this.gateTile={x:sc.x-1,y:sc.cy};this.gateLocked=true;g[this.gateTile.y][this.gateTile.x]=0;
+    if(this.gateTile.y-1>0)g[this.gateTile.y-1][this.gateTile.x]=1;if(this.gateTile.y+1<H-1)g[this.gateTile.y+1][this.gateTile.x]=1;
+    this.map=g;this.rooms=rooms;this.player.x=this.player.px=rooms[0].cx;this.player.y=this.player.py=rooms[0].cy;
+    this.exitTile={x:sc.cx+2,y:sc.cy-2};g[this.exitTile.y][this.exitTile.x]=0;
+    this.props=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(g[y][x]===0&&g[y-1][x]===1&&Math.random()<.08)this.props.push({x,y:y-1});
+  },
+  spawnEntities(){
+    const dg=this.dungeon,idx=this.floorIdx;this.monsters=[];this.interactibles=[];
+    const occ=new Set([`${this.player.x},${this.player.y}`,`${this.exitTile.x},${this.exitTile.y}`,`${this.gateTile.x},${this.gateTile.y}`]);
+    const er=this.rooms[1],spots=[{x:er.cx-1,y:er.cy},{x:er.cx+1,y:er.cy},{x:er.cx,y:er.cy+1},{x:er.cx,y:er.cy-1},{x:er.cx-2,y:er.cy-1}];
+    const mc=dg.minisPerFloor[idx]||1,mlv=dg.lvStart+idx*3+2;
+    for(let i=0;i<mc;i++){const sp=spots[i%spots.length],m=generateMonster(idx+1,'miniBoss',dg.minis[i%dg.minis.length],mlv);m.x=m.px=sp.x;m.y=m.py=sp.y;m.anim='idle';m.facingLeft=true;occ.add(`${m.x},${m.y}`);this.monsters.push(m);}
+    if(idx===dg.floors-1){const b=generateMonster(idx+1,'boss',dg.boss,mlv+3);b.x=b.px=this.exitTile.x;b.y=b.py=this.exitTile.y;b.anim='idle';b.facingLeft=true;occ.add(`${b.x},${b.y}`);this.monsters.push(b);}
+    const free=[],sr=this.rooms[0];
+    for(let y=1;y<this.h-1;y++)for(let x=1;x<this.w-1;x++){
+      if(this.map[y][x]!==0||occ.has(`${x},${y}`))continue;
+      if(!(x>=er.x-1&&x<er.x+er.w&&y>=er.y&&y<er.y+er.h)&&!(x>=sr.x&&x<sr.x+sr.w&&y>=sr.y&&y<sr.y+sr.h))free.push({x,y});
+    }
+    free.sort(()=>Math.random()-.5);
+    if(idx%2===1&&free.length>0){const ob=free.pop();occ.add(`${ob.x},${ob.y}`);this.interactibles.push({id:uid(),kind:'obelisk',x:ob.x,y:ob.y,solved:false});}
+    else{const pc=Math.min(3,2+Math.floor(idx/2));for(let p=0;p<pc&&free.length>0;p++){const pt=free.pop();occ.add(`${pt.x},${pt.y}`);this.interactibles.push({id:uid(),kind:'plate',x:pt.x,y:pt.y,active:false});}}
+    if(free.length>0){const sh=free.pop();occ.add(`${sh.x},${sh.y}`);this.interactibles.push({id:uid(),kind:'shrine',x:sh.x,y:sh.y,used:false});}
+    if(free.length>0){const ch=free.pop();occ.add(`${ch.x},${ch.y}`);this.interactibles.push({id:uid(),kind:'chest',x:ch.x,y:ch.y,used:false});}
+    const mobs=dg.mobsPerFloor[idx]||15;
+    for(let i=0;i<mobs&&free.length>0;i++){const t=free.pop(),lv=randInt(dg.lvStart+idx*2,dg.lvStart+idx*2+2),mob=generateMonster(idx+1,'mob',pick(dg.mobs),lv);mob.x=mob.px=t.x;mob.y=mob.py=t.y;mob.anim='idle';mob.facingLeft=Math.random()<.5;this.monsters.push(mob);}
+  },
+  openFloorBuffDraft(){
+    const h=getActiveHero(),buffs=generateFloorBuffs(h.heroClass);let chosen=null;
+    const render=()=>Modal.open({title:`${this.dungeon.name} — Floor ${this.floorIdx+1}/${this.dungeon.floors}: Choose 1 Buff`,wide:true,locked:true,
+      bodyHTML:`<div class="body-text" style="color:var(--text-main);">Pick <b>1</b> ${CLASS_INFO[h.heroClass].name} blessing for this floor:</div>
+        <div class="grid-3">${buffs.map(b=>`<div class="card fb-card ${chosen&&chosen.id===b.id?'selected':''}" data-id="${b.id}" style="cursor:pointer;"><strong style="color:var(--gold);font-size:13px;">${b.name}</strong><div class="body-text">${b.desc}</div></div>`).join('')}</div>`,
+      footHTML:`<button id="fb-confirm" class="primary" ${!chosen?'disabled':''}>Activate Buff</button>`,
+      onOpen:(b,f)=>{
+        b.querySelectorAll('.fb-card').forEach(c=>c.onclick=()=>{AudioFX.click();chosen=buffs.find(x=>x.id===c.dataset.id);render();});
+        f.querySelector('#fb-confirm').onclick=()=>{
+          if(!chosen)return;AudioFX.heal();this.floorBuff=chosen;const d=computeHeroDerived(h,this.floorBuff);
+          if(chosen.effect.hpPct)h.hp=Math.min(d.maxHp,h.hp+Math.round(d.maxHp*chosen.effect.hpPct));
+          Modal.forceClose();this.keys={};this.paused=false;updateExploreHUD();setExploreLog(`Activated "${chosen.name}". Unlock the Sanctum Gate to reach the guardians!`);
+        };
+      }
+    });
+    render();
+  },
+  openObeliskPuzzle(obj){
+    this.paused=true;this.pathQueue=[];const runes=['🔥 Ember','🌊 Tide','🌪 Gale','⚡ Volt'],ans=[...runes].sort(()=>Math.random()-.5).slice(0,3),clk=[];
+    const render=()=>Modal.open({title:'Ancient Sanctum Obelisk Puzzle',narrow:true,locked:true,
+      bodyHTML:`<div class="body-text" style="color:var(--text-main);">Inscription: <b>"Channel in exact order: ${ans.join(' → ')}"</b></div><div style="font-size:13px;color:var(--gold);">Channeled: ${clk.length?clk.join(' → '):'None'}</div><div class="grid-2">${runes.map(r=>`<button class="ob-btn" data-r="${r}">${r}</button>`).join('')}</div>`,
+      footHTML:`<button id="ob-close">Step Back</button>`,
+      onOpen:(b,f)=>{
+        b.querySelectorAll('.ob-btn').forEach(x=>x.onclick=()=>{AudioFX.click();const r=x.dataset.r;if(r===ans[clk.length]){clk.push(r);if(clk.length===ans.length){AudioFX.levelUp();obj.solved=true;this.gateLocked=false;syncGold(getActiveHero().gold+35);Modal.forceClose();this.paused=false;updateExploreHUD();setExploreLog('Obelisk solved! Sanctum Gate UNLOCKED (+35g)!');}else render();}else{AudioFX.hit();clk.length=0;render();}});
+        f.querySelector('#ob-close').onclick=()=>{Modal.forceClose();this.paused=false;};
+      }
+    });
+    render();
+  },
+  checkInteractibleAt(x,y){
+    const obj=this.interactibles.find(o=>o.x===x&&o.y===y);if(!obj)return;
+    const h=getActiveHero(),d=computeHeroDerived(h,this.floorBuff);
+    if(obj.kind==='plate'&&!obj.active){
+      obj.active=true;AudioFX.loot();const left=this.interactibles.filter(o=>o.kind==='plate'&&!o.active).length;
+      if(left===0){this.gateLocked=false;AudioFX.levelUp();setExploreLog('All Rune Plates lit! Sanctum Gate UNLOCKED!');}
+      else setExploreLog(`Rune Plate lit! ${left} plate(s) remaining.`);
+      updateExploreHUD();
+    }else if(obj.kind==='obelisk'&&!obj.solved)this.openObeliskPuzzle(obj);
+    else if(obj.kind==='shrine'&&!obj.used){obj.used=true;AudioFX.heal();const hl=Math.round(d.maxHp*.35);h.hp=Math.min(d.maxHp,h.hp+hl);setExploreLog(`Healing Shrine restored +${hl} HP!`);updateExploreHUD();}
+    else if(obj.kind==='chest'&&!obj.used){obj.used=true;AudioFX.loot();const it=generateStoreOrLootItem(this.floorIdx+1,h.level,h.heroClass,h.stats.luk,h.isLuckChosen,Math.random()<.45);addItemToInventory(it);const g=20+(this.floorIdx+1)*15;syncGold(h.gold+g);setExploreLog(`Chest opened! Found ${it.name} & +${g}g!`);updateExploreHUD();}
+  },
+  findPath(tx,ty){
+    if(tx<0||ty<0||tx>=this.w||ty>=this.h||this.map[ty][tx]!==0)return[];
+    const q=[[this.player.x,this.player.y]],prev=new Map(),K=(x,y)=>`${x},${y}`;prev.set(K(this.player.x,this.player.y),null);
+    while(q.length){
+      const[cx,cy]=q.shift();
+      if(cx===tx&&cy===ty){const p=[];let cur=K(tx,ty);while(cur&&prev.get(cur)!==null){const[px,py]=cur.split(',').map(Number);p.unshift({x:px,y:py});cur=prev.get(cur);}return p;}
+      for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){
+        const nx=cx+dx,ny=cy+dy,k=K(nx,ny);
+        if(nx<0||ny<0||nx>=this.w||ny>=this.h||this.map[ny][nx]!==0||prev.has(k))continue;
+        if(this.gateLocked&&nx===this.gateTile.x&&ny===this.gateTile.y)continue;
+        prev.set(k,K(cx,cy));q.push([nx,ny]);
+      }
+    }
+    return[];
+  },
+  handleCanvasClick(e){
+    if(this.paused||Screens.active!=='explore')return;
+    const cv=document.getElementById('explore-canvas'),rect=cv.getBoundingClientRect(),TILE=42;
+    const camX=Math.floor(this.player.px*TILE-cv.width/2+TILE/2),camY=Math.floor(this.player.py*TILE-cv.height/2+TILE/2);
+    const tx=Math.floor((e.clientX-rect.left+camX)/TILE),ty=Math.floor((e.clientY-rect.top+camY)/TILE);
+    const mob=this.monsters.find(m=>m.x===tx&&m.y===ty);
+    if(mob){
+      const h=getActiveHero(),rng=CLASS_INFO[h.heroClass].range,dist=Math.max(Math.abs(mob.x-this.player.x),Math.abs(mob.y-this.player.y));
+      if(rng>1&&dist<=rng){this.promptRangeOrWalk(mob,dist);return;}
+    }
+    const path=this.findPath(tx,ty);
+    if(path.length>0)this.pathQueue=path;
+    else if(this.gateLocked&&tx===this.gateTile.x&&ty===this.gateTile.y)setExploreLog('Sanctum Gate is sealed! Light Rune Plates or solve the Obelisk first.');
+  },
+  promptRangeOrWalk(mob,dist){
+    if(mob.rank==='boss'&&this.monsters.some(m=>m.rank==='miniBoss')){setExploreLog('Defeat all Mini-Bosses first!');return;}
+    this.paused=true;this.pathQueue=[];const h=getActiveHero();
+    Modal.open({title:`Enemy in Range (${dist} tiles)`,narrow:true,
+      bodyHTML:`<div class="body-text" style="color:var(--text-main);"><b>${mob.name}</b> (Lv.${mob.level}) is within <b>${CLASS_INFO[h.heroClass].name}</b> range (${CLASS_INFO[h.heroClass].range} tiles)!</div>`,
+      footHTML:`<button id="rw-walk">🚶 Walk Closer</button><button id="rw-snipe" class="cyan">🎯 Long-Range Ambush!</button>`,
+      onOpen:(b,f)=>{
+        f.querySelector('#rw-walk').onclick=()=>{AudioFX.click();Modal.forceClose();this.paused=false;this.pathQueue=this.findPath(mob.x,mob.y);};
+        f.querySelector('#rw-snipe').onclick=()=>{Modal.forceClose();this.launchExplorationAttack(mob);};
+      }
+    });
+  },
+  launchExplorationAttack(mob){
+    const h=getActiveHero();AudioFX.attack(h.heroClass,h.weapon?.weaponType||'');
+    this.player.facingLeft=mob.x<this.player.x;
+    this.mapProjectiles.push({x:this.player.px,y:this.player.py,tx:mob.px,ty:mob.py,p:0,color:h.heroClass==='ranged'?'#9cff85':'#6ed4ff',
+      onHit:()=>{const d=computeHeroDerived(h,this.floorBuff),dmg=Math.max(4,Math.round(d.atk*.9-mob.def*.35));mob.hp=Math.max(1,mob.hp-dmg);this.charge=Math.min(10,this.charge+2);Combat.start(mob,`🎯 Long-Range Ambush hit ${mob.name} for ${dmg} dmg (+2 Charge)!`);}
+    });
+  },
+  tryMove(dx,dy){
+    if(this.paused||Screens.active!=='explore'||(dx===0&&dy===0))return;
+    const nx=this.player.x+dx,ny=this.player.y+dy;
+    if(dx<0)this.player.facingLeft=true;if(dx>0)this.player.facingLeft=false;
+    if(nx<0||ny<0||nx>=this.w||ny>=this.h||this.map[ny][nx]!==0){this.pathQueue=[];return;}
+    if(this.gateLocked&&nx===this.gateTile.x&&ny===this.gateTile.y){this.pathQueue=[];setExploreLog('Sanctum Gate sealed! Solve Rune Plates or Obelisk first.');return;}
+    const hit=this.monsters.find(m=>m.x===nx&&m.y===ny);
+    if(hit){this.pathQueue=[];this.engageMonster(hit);return;}
+    this.player.x=nx;this.player.y=ny;this.player.moveTimer=.14;AudioFX.step();this.checkInteractibleAt(nx,ny);
+    if(nx===this.exitTile.x&&ny===this.exitTile.y){
+      const guards=this.monsters.filter(m=>m.rank==='miniBoss'||m.rank==='boss').length;
+      if(guards>0)setExploreLog(`Stairs sealed! Defeat ${guards} Mini-Boss/Boss guardian(s) first.`);
+      else if(this.floorIdx<this.dungeon.floors-1){AudioFX.levelUp();const h=getActiveHero(),d=computeHeroDerived(h,this.floorBuff);h.hp=Math.min(d.maxHp,h.hp+Math.round(d.maxHp*.25));this.loadFloor(this.floorIdx+1);}
+    }
+  },
+  engageMonster(m){
+    if(this.paused)return;
+    if(m.rank==='boss'&&this.monsters.some(x=>x.rank==='miniBoss')){setExploreLog('Defeat all Mini-Bosses before the Floor Boss!');return;}
+    this.paused=true;this.keys={};this.pathQueue=[];Combat.start(m);
+  },
+  stepMonsters(){
+    if(this.paused||Screens.active!=='explore')return;
+    const dirs=[[1,0],[-1,0],[0,1],[0,-1],[0,0]],occ=new Set(this.monsters.map(m=>`${m.x},${m.y}`));
+    for(const m of this.monsters){
+      if(m.rank!=='mob'||Math.random()<.35)continue;
+      const[dx,dy]=pick(dirs);if(dx===0&&dy===0)continue;
+      const nx=m.x+dx,ny=m.y+dy;
+      if(this.map[ny]?.[nx]!==0||(this.gateLocked&&nx===this.gateTile.x&&ny===this.gateTile.y))continue;
+      if(nx===this.player.x&&ny===this.player.y){this.engageMonster(m);return;}
+      if(!occ.has(`${nx},${ny}`)){occ.delete(`${m.x},${m.y}`);m.x=nx;m.y=ny;occ.add(`${nx},${ny}`);if(dx<0)m.facingLeft=true;if(dx>0)m.facingLeft=false;m.walkTimer=.22;}
+    }
+  },
+  update(dt){
+    if(Screens.active!=='explore')return;
+    const l=Math.min(1,14*dt);
+    this.player.px+=(this.player.x-this.player.px)*l;this.player.py+=(this.player.y-this.player.py)*l;
+    this.player.anim=this.player.moveTimer>0?(this.player.moveTimer-=dt,'walk'):'idle';
+    for(const m of this.monsters){m.px+=(m.x-m.px)*l;m.py+=(m.y-m.py)*l;m.anim=m.walkTimer>0?(m.walkTimer-=dt,'walk'):'idle';}
+    for(let i=this.mapProjectiles.length-1;i>=0;i--){const pr=this.mapProjectiles[i];pr.p+=dt*4.5;if(pr.p>=1){const cb=pr.onHit;this.mapProjectiles.splice(i,1);if(cb)cb();}}
+    if(!this.paused){
+      this.stepCooldown=Math.max(0,this.stepCooldown-dt);
+      if(this.stepCooldown<=0){
+        let dx=0,dy=0;
+        if(this.keys['ArrowUp']||this.keys['KeyW'])dy=-1;else if(this.keys['ArrowDown']||this.keys['KeyS'])dy=1;else if(this.keys['ArrowLeft']||this.keys['KeyA'])dx=-1;else if(this.keys['ArrowRight']||this.keys['KeyD'])dx=1;
+        if(dx!==0||dy!==0){this.pathQueue=[];this.tryMove(dx,dy);this.stepCooldown=.13;}
+        else if(this.pathQueue.length>0){const n=this.pathQueue.shift();this.tryMove(n.x-this.player.x,n.y-this.player.y);this.stepCooldown=.12;}
+      }
+      this.aiTimer+=dt;if(this.aiTimer>=.80){this.aiTimer=0;this.stepMonsters();}
+    }
+    const h=getActiveHero(),rng=CLASS_INFO[h.heroClass].range;
+    const inR=rng>1?this.monsters.find(m=>Math.max(Math.abs(m.x-this.player.x),Math.abs(m.y-this.player.y))<=rng):null;
+    const sb=document.getElementById('btn-exp-range');
+    if(inR&&!this.paused){sb.style.display='inline-block';sb.textContent=`🎯 Ambush ${inR.name}`;this.selectedTarget=inR;}else{sb.style.display='none';this.selectedTarget=null;}
+    this.render(performance.now()/1000);
+  },
+  render(t){
+    const cv=document.getElementById('explore-canvas');if(!cv||cv.clientWidth<=0||cv.clientHeight<=0)return;
+    if(cv.width!==cv.clientWidth||cv.height!==cv.clientHeight){cv.width=cv.clientWidth;cv.height=cv.clientHeight;}
+    const ctx=cv.getContext('2d'),TILE=42,dg=this.dungeon,h=getActiveHero();
+    ctx.fillStyle='#07060b';ctx.fillRect(0,0,cv.width,cv.height);
+    const camX=Math.floor(this.player.px*TILE-cv.width/2+TILE/2),camY=Math.floor(this.player.py*TILE-cv.height/2+TILE/2);
+    const sx0=Math.max(0,Math.floor(camX/TILE)-1),sx1=Math.min(this.w-1,Math.ceil((camX+cv.width)/TILE)+1),sy0=Math.max(0,Math.floor(camY/TILE)-1),sy1=Math.min(this.h-1,Math.ceil((camY+cv.height)/TILE)+1);
+    for(let y=sy0;y<=sy1;y++)for(let x=sx0;x<=sx1;x++){
+      const sx=x*TILE-camX,sy=y*TILE-camY,dist=Math.hypot(x-this.player.px,y-this.player.py);if(dist>11.5)continue;
+      if(this.map[y][x]===1){ctx.fillStyle=dg.wall;ctx.fillRect(sx,sy,TILE,TILE);ctx.fillStyle=dg.wallTop;ctx.fillRect(sx,sy,TILE,10);ctx.strokeStyle='rgba(0,0,0,.28)';ctx.strokeRect(sx+.5,sy+.5,TILE-1,TILE-1);}
+      else{ctx.fillStyle=(x+y)%2===0?dg.floorA:dg.floorB;ctx.fillRect(sx,sy,TILE,TILE);if(dg.theme==='sea'&&(x*7+y*13)%9===0){ctx.fillStyle='rgba(79,214,207,.08)';ctx.fillRect(sx+8,sy+14,26,4);}if(dg.theme==='hell'&&(x*5+y*11)%11===0){ctx.fillStyle='rgba(255,90,40,.18)';ctx.fillRect(sx+6,sy+18,28,3);}ctx.strokeStyle='rgba(255,255,255,.03)';ctx.strokeRect(sx+.5,sy+.5,TILE-1,TILE-1);}
+      if(dist>7.5){ctx.fillStyle=`rgba(7,6,11,${Math.min(.85,(dist-7.5)/4)})`;ctx.fillRect(sx,sy,TILE,TILE);}
+    }
+    for(const pr of this.props){
+      if(Math.hypot(pr.x-this.player.px,pr.y-this.player.py)>11)continue;
+      const px=pr.x*TILE-camX+TILE/2,py=pr.y*TILE-camY+TILE/2+6;
+      if(dg.prop==='tree'){ctx.fillStyle='#2d7a3c';ctx.beginPath();ctx.arc(px,py,12,0,Math.PI*2);ctx.fill();}
+      else if(dg.prop==='vat'){ctx.fillStyle='#3ec6ff';ctx.fillRect(px-5,py-6,10,12);}
+      else if(dg.prop==='grave'){ctx.fillStyle='#8b93a8';ctx.fillRect(px-5,py-6,10,11);}
+      else if(dg.prop==='cloud'){ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(px,py,10,0,Math.PI*2);ctx.fill();}
+      else{ctx.fillStyle=dg.theme==='sea'?'#4fd6cf':'#ffcf5c';ctx.fillRect(px-3,py-4,6,7);}
+    }
+    for(const o of this.interactibles){
+      if(Math.hypot(o.x-this.player.px,o.y-this.player.py)>11.2)continue;
+      const ox=o.x*TILE-camX,oy=o.y*TILE-camY;
+      if(o.kind==='plate'){ctx.fillStyle=o.active?'#42c97a':'#ffd452';ctx.fillRect(ox+9,oy+9,TILE-18,TILE-18);ctx.strokeStyle='#fff';ctx.strokeRect(ox+9,oy+9,TILE-18,TILE-18);}
+      else if(o.kind==='obelisk'){ctx.fillStyle=o.solved?'#42c97a':'#a86bff';ctx.fillRect(ox+12,oy+5,TILE-24,TILE-10);}
+      else if(o.kind==='shrine'&&!o.used){ctx.fillStyle='#4de1ff';ctx.beginPath();ctx.arc(ox+TILE/2,oy+TILE/2,10,0,Math.PI*2);ctx.fill();}
+      else if(o.kind==='chest'&&!o.used){ctx.fillStyle='#d4a64a';ctx.fillRect(ox+8,oy+12,TILE-16,TILE-20);}
+    }
+    if(this.gateLocked&&Math.hypot(this.gateTile.x-this.player.px,this.gateTile.y-this.player.py)<=11.5){
+      const gx=this.gateTile.x*TILE-camX,gy=this.gateTile.y*TILE-camY;
+      ctx.fillStyle='rgba(255,80,100,.45)';ctx.fillRect(gx+2,gy+2,TILE-4,TILE-4);ctx.strokeStyle='#ff5277';ctx.lineWidth=2;ctx.strokeRect(gx+2,gy+2,TILE-4,TILE-4);
+    }
+    const guards=this.monsters.filter(m=>m.rank==='miniBoss'||m.rank==='boss').length,exX=this.exitTile.x*TILE-camX,exY=this.exitTile.y*TILE-camY;
+    if(Math.hypot(this.exitTile.x-this.player.px,this.exitTile.y-this.player.py)<=11.5){
+      ctx.fillStyle=guards===0?'rgba(62,198,255,.35)':'rgba(255,70,90,.25)';ctx.fillRect(exX+4,exY+4,TILE-8,TILE-8);
+      ctx.strokeStyle=guards===0?'#3ec6ff':'#ff5268';ctx.lineWidth=2;ctx.strokeRect(exX+4,exY+4,TILE-8,TILE-8);
+      ctx.fillStyle='#fff';ctx.font='10px Silkscreen';ctx.textAlign='center';ctx.fillText(this.floorIdx<dg.floors-1?(guards?'LOCKED':'STAIRS'):'ALTAR',exX+TILE/2,exY+TILE/2+3);
+    }
+    const rng=CLASS_INFO[h.heroClass].range;
+    if(rng>1){ctx.save();ctx.strokeStyle=h.heroClass==='ranged'?'rgba(105,232,140,.22)':'rgba(110,196,255,.25)';ctx.setLineDash([6,6]);ctx.lineWidth=2;ctx.strokeRect((this.player.px-rng)*TILE-camX,(this.player.py-rng)*TILE-camY,(rng*2+1)*TILE,(rng*2+1)*TILE);ctx.restore();}
+    const frame=Math.floor(t*6);
+    for(const m of this.monsters){
+      if(Math.hypot(m.px-this.player.px,m.py-this.player.py)>11.2)continue;
+      const mx=m.px*TILE-camX,my=m.py*TILE-camY;
+      if(rng>1&&Math.max(Math.abs(m.x-this.player.x),Math.abs(m.y-this.player.y))<=rng){ctx.strokeStyle='#3ec6ff';ctx.lineWidth=2;ctx.strokeRect(mx+2,my+2,TILE-4,TILE-4);}
+      const sz=m.rank==='boss'?TILE+10:m.rank==='miniBoss'?TILE+4:TILE-4,off=(TILE-sz)/2;
+      SpriteEngine.drawFrame(ctx,m.sprite,m.anim,frame,mx+off,my+off,sz,m.facingLeft);
+      ctx.fillStyle=m.rank==='boss'?'#ff5277':m.rank==='miniBoss'?'#ffb74d':'#cfd4dc';ctx.font='10px Silkscreen';ctx.textAlign='center';ctx.fillText(`Lv${m.level}`,mx+TILE/2,my-2);
+    }
+    const hx=this.player.px*TILE-camX,hy=this.player.py*TILE-camY;
+    ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(hx+TILE/2,hy+TILE-4,12,5,0,0,Math.PI*2);ctx.fill();
+    SpriteEngine.drawFrame(ctx,h.sprite,this.player.anim,frame,hx+2,hy+2,TILE-4,this.player.facingLeft,h.weapon);
+    for(const pr of this.mapProjectiles){const px=(pr.x+(pr.tx-pr.x)*pr.p)*TILE-camX+TILE/2,py=(pr.y+(pr.ty-pr.y)*pr.p)*TILE-camY+TILE/2;ctx.fillStyle=pr.color;ctx.beginPath();ctx.arc(px,py,7,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px,py,3,0,Math.PI*2);ctx.fill();}
+    if(cv.width>200&&cv.height>180)this.renderMinimap(ctx,cv.width-146,66,134,96);
+  },
+  renderMinimap(ctx,mx,my,mw,mh){
+    ctx.save();ctx.fillStyle='rgba(10,9,18,.84)';ctx.strokeStyle='#d4a64a';ctx.lineWidth=2;ctx.fillRect(mx,my,mw,mh);ctx.strokeRect(mx,my,mw,mh);
+    const sx=mw/this.w,sy=mh/this.h;ctx.fillStyle='#332e4d';
+    for(let y=0;y<this.h;y++)for(let x=0;x<this.w;x++)if(this.map[y][x]===0)ctx.fillRect(mx+x*sx,my+y*sy,Math.ceil(sx),Math.ceil(sy));
+    ctx.fillStyle='#3ec6ff';ctx.fillRect(mx+this.exitTile.x*sx-1,my+this.exitTile.y*sy-1,4,4);
+    for(const o of this.interactibles){if(o.kind==='plate'&&!o.active){ctx.fillStyle='#ffd452';ctx.fillRect(mx+o.x*sx,my+o.y*sy,3,3);}if(o.kind==='obelisk'&&!o.solved){ctx.fillStyle='#a86bff';ctx.fillRect(mx+o.x*sx,my+o.y*sy,3,3);}}
+    for(const m of this.monsters){ctx.fillStyle=m.rank==='boss'?'#ff3860':m.rank==='miniBoss'?'#ffa726':'#d65a6e';const s=m.rank==='mob'?2:4;ctx.fillRect(mx+m.x*sx,my+m.y*sy,s,s);}
+    ctx.fillStyle='#59ff96';ctx.fillRect(mx+this.player.x*sx-1,my+this.player.y*sy-1,4,4);ctx.restore();
+  }
+};
+const setExploreLog=(m)=>{document.getElementById('explore-log').textContent=m;};
+function updateExploreHUD(){
+  const h=getActiveHero();if(!h)return;const d=computeHeroDerived(h,Dungeon.floorBuff),dg=Dungeon.dungeon;
+  const mobs=Dungeon.monsters.filter(m=>m.rank==='mob').length,minis=Dungeon.monsters.filter(m=>m.rank==='miniBoss').length,bosses=Dungeon.monsters.filter(m=>m.rank==='boss').length;
+  document.getElementById('e-floor-title').textContent=`${dg.name} F${Dungeon.floorIdx+1}/${dg.floors}`;
+  document.getElementById('e-gold').textContent=`${h.gold}g`;
+  document.getElementById('e-hp-text').textContent=`${h.hp} / ${d.maxHp}`;
+  document.getElementById('e-hp-bar').style.width=`${Math.max(0,(h.hp/d.maxHp)*100)}%`;
+  document.getElementById('e-charge-text').textContent=`${Dungeon.charge} / 10`;
+  document.getElementById('e-charge-bar').style.width=`${(Dungeon.charge/10)*100}%`;
+  document.getElementById('e-enemies-status').textContent=`Mobs: ${mobs} | Mini-Boss: ${minis}`+(bosses?` | Boss: ${bosses}`:'');
+  document.getElementById('e-puzzle-status').textContent=Dungeon.gateLocked?'Sanctum Seal: LOCKED (Solve Plates/Obelisk)':'Sanctum Seal: OPEN';
+  document.getElementById('e-buff-status').textContent=Dungeon.floorBuff?`Floor Buff: ${Dungeon.floorBuff.name}`:'Floor Buff: None';
+}
+
+/* 9. TURN-BASED COMBAT ENGINE */
+const Combat={
+  enemy:null,heroDerived:null,tab:'normal',busy:false,heroShield:0,enemyShield:0,heroBurn:0,enemyBurn:0,enemyDefDown:0,heroDefDown:0,enemySelfDef:0,
+  heroAnim:'idle',heroAnimT:0,heroOffsetX:0,enemyAnim:'idle',enemyAnimT:0,enemyOffsetX:0,castingAura:0,shake:0,popups:[],projectiles:[],fxBursts:[],
+  start(monster,ambush=null){
+    const h=getActiveHero();this.enemy=monster;this.heroDerived=computeHeroDerived(h,Dungeon.floorBuff);
+    this.tab='normal';this.busy=false;this.heroShield=Math.round(this.heroDerived.maxHp*this.heroDerived.startShield);
+    this.enemyShield=monster.passive.name==='Arcane Shell'?Math.round(monster.maxHp*.18):0;
+    this.heroBurn=0;this.enemyBurn=0;this.enemyDefDown=0;this.heroDefDown=0;this.enemySelfDef=0;
+    this.heroAnim='idle';this.enemyAnim='idle';this.heroOffsetX=0;this.enemyOffsetX=0;this.castingAura=0;this.shake=0;this.popups=[];this.projectiles=[];this.fxBursts=[];
+    if(this.heroDerived.startCharge>0)Dungeon.charge=Math.min(10,Math.max(Dungeon.charge,this.heroDerived.startCharge));
+    document.getElementById('combat-log').innerHTML='';
+    this.log(`Encountered Lv.${monster.level} ${monster.name} (${monster.kind.toUpperCase()} • ${monster.rank.toUpperCase()})!`,'#ffd452');
+    if(ambush)this.log(ambush,'#3ec6ff');
+    if(this.heroShield>0)this.log(`Shield absorbs up to ${this.heroShield} damage!`,'#7be3ff');
+    if(this.enemyShield>0)this.log(`${monster.name}'s Arcane Shell grants ${this.enemyShield} Barrier!`,'#c78cff');
+    Screens.show('combat');this.updateUI();
+  },
+  log(t,c='#f1eadc'){const b=document.getElementById('combat-log'),d=document.createElement('div');d.style.color=c;d.textContent='• '+t;b.appendChild(d);b.scrollTop=b.scrollHeight;},
+  addPopup(x,y,text,color='#fff'){this.popups.push({x,y,text,color,life:1});},
+  spawnBurst(x,y,type,color='#ffd452'){this.fxBursts.push({x,y,type,color,life:1});},
+  updateUI(){
+    const h=getActiveHero(),d=this.heroDerived,e=this.enemy;if(!h||!d||!e)return;
+    document.getElementById('c-hero-name').textContent=h.name;document.getElementById('c-hero-badges').textContent=`Lv.${h.level} ${CLASS_INFO[h.heroClass].name}`;
+    document.getElementById('c-hero-hp-text').textContent=`${h.hp} / ${d.maxHp}`+(this.heroShield>0?` (+${this.heroShield})`:'');
+    document.getElementById('c-hero-hp-bar').style.width=`${Math.max(0,(h.hp/d.maxHp)*100)}%`;
+    document.getElementById('c-charge-text').textContent=`${Dungeon.charge} / 10`;
+    document.getElementById('c-charge-bar').style.width=`${(Dungeon.charge/10)*100}%`;
+    const hf=[];if(this.heroShield>0)hf.push(`🛡 ${this.heroShield}`);if(this.heroBurn>0)hf.push(`🔥 ${this.heroBurn}t`);if(this.heroDefDown>0)hf.push(`💔 DEF-${this.heroDefDown}t`);
+    document.getElementById('c-hero-effects').textContent=hf.join('  ');
+    document.getElementById('c-enemy-name').textContent=e.name;
+    document.getElementById('c-enemy-meta').innerHTML=`Lv.${e.level} <span class="badge badge-${e.kind}">${e.kind}</span>`;
+    document.getElementById('c-enemy-hp-text').textContent=`${e.hp} / ${e.maxHp}`+(this.enemyShield>0?` (+${this.enemyShield})`:'');
+    document.getElementById('c-enemy-hp-bar').style.width=`${Math.max(0,(e.hp/e.maxHp)*100)}%`;
+    document.getElementById('c-enemy-passive').textContent=`Passive: ${e.passive.name} — ${e.passive.desc}`;
+    const ef=[];if(this.enemyBurn>0)ef.push(`🔥 ${this.enemyBurn}t`);if(this.enemyDefDown>0)ef.push(`💔 DEF-${this.enemyDefDown}t`);if(this.enemySelfDef>0)ef.push(`🛡 Guard`);
+    document.getElementById('c-enemy-effects').textContent=ef.join('  ');
+    this.renderActionGrid();
+  },
+  renderActionGrid(){
+    const g=document.getElementById('combat-action-grid'),h=getActiveHero(),d=this.heroDerived;
+    document.getElementById('tab-normal').className=this.tab==='normal'?'tab-active':'';
+    document.getElementById('tab-charged').className=this.tab==='charged'?'tab-active':'';
+    document.getElementById('tab-heal').className=this.tab==='heal'?'tab-active':'';
+    document.getElementById('btn-flee').disabled=this.busy||this.enemy.rank!=='mob';
+    if(this.tab==='normal'){
+      const norms=h.skills.filter(s=>s.type==='normal');
+      g.innerHTML=norms.map(s=>`<button class="skill-btn" data-id="${s.id}" ${this.busy?'disabled':''}><div class="s-head"><span>${s.name}</span><span style="color:var(--charge-cyan);">+1/+2 ⚡</span></div><div class="s-desc">${s.desc}</div></button>`).join('');
+      g.querySelectorAll('.skill-btn').forEach(b=>b.onclick=()=>{const s=norms.find(x=>x.id===b.dataset.id);if(s)this.usePlayerSkill(s,false);});
+    }else if(this.tab==='charged'){
+      const chgs=h.skills.filter(s=>s.type==='charged');
+      g.innerHTML=chgs.map(s=>{const c=Math.max(5,s.cost-d.chargeDiscount),ok=Dungeon.charge>=c;return`<button class="skill-btn ${ok?'cyan':''}" data-id="${s.id}" ${this.busy||!ok?'disabled':''}><div class="s-head"><span>${s.name}</span><span style="color:${ok?'#7be3ff':'var(--hp-red)'};">⚡ ${c}</span></div><div class="s-desc">${s.desc} (No turn used!)</div></button>`;}).join('');
+      g.querySelectorAll('.skill-btn').forEach(b=>b.onclick=()=>{const s=chgs.find(x=>x.id===b.dataset.id);if(s)this.usePlayerSkill(s,true);});
+    }else{
+      const heals=state.inventory.filter(i=>i.kind==='healing');
+      if(!heals.length)g.innerHTML='<div class="body-text">No healing items!</div>';
+      else{g.innerHTML=heals.map(it=>`<button class="skill-btn primary" data-id="${it.id}" ${this.busy||h.hp>=d.maxHp?'disabled':''}><div class="s-head"><span>${it.name} (x${it.qty||1})</span><span>+${it.heal} HP</span></div><div class="s-desc">${it.desc}</div></button>`).join('');
+        g.querySelectorAll('.skill-btn').forEach(b=>b.onclick=()=>{const it=heals.find(x=>x.id===b.dataset.id);if(it)this.useHealingItem(it);});}
+    }
+  },
+  async usePlayerSkill(skill,isCharged){
+    if(this.busy)return;const h=getActiveHero(),d=this.heroDerived,e=this.enemy;
+    if(isCharged){
+      const c=Math.max(5,skill.cost-d.chargeDiscount);if(Dungeon.charge<c)return;Dungeon.charge-=c;
+      if(h.passive.id==='ap4'){const r=Math.round(d.maxHp*.05);h.hp=Math.min(d.maxHp,h.hp+r);this.log(`Arcane Recovery +${r} HP!`,'#62e088');}
+    }
+    this.busy=true;this.updateUI();
+    try{
+      const cvW=document.getElementById('combat-canvas').width||600,closeMelee=h.heroClass==='melee'&&!skill.ranged;
+      if(closeMelee){this.heroAnim='walk';this.heroOffsetX=Math.round(cvW*.36);await this.wait(220);}
+      else if(h.heroClass==='magic')this.castingAura=.7;
+      this.heroAnim='skill';this.heroAnimT=0;AudioFX.attack(h.heroClass,h.weapon?.weaponType||'');
+      if(!closeMelee){
+        const wt=h.weapon?.weaponType||'';
+        const pk=skill.fx==='wave'?'wave':h.heroClass==='ranged'?(/gun|rifle|pistol/i.test(wt)?'bullet':/crossbow/i.test(wt)?'bolt':/knives/i.test(wt)?'knife':'arrow'):(skill.fx==='fire'?'fire':skill.fx==='beam'?'beam':'arcane');
+        this.projectiles.push({x:.28,y:.54,tx:.72,ty:.52,progress:0,kind:pk});await this.wait(220);
+      }else await this.wait(140);
+
+      const hits=skill.hits||1;
+      for(let i=0;i<hits;i++){
+        if(e.hp<=0)break;
+        const acc=Math.min(100,(skill.acc||d.acc)+(d.acc-91)*.4);
+        if(Math.random()*100>acc){this.addPopup(.73,.42,'MISS!','#a39cb8');this.log(`${skill.name} missed!`,'#a39cb8');continue;}
+        const crit=Math.random()*100<Math.min(85,d.crit+(skill.critBonus||0));
+        let ed=e.def*(this.enemyDefDown>0?.72:1)*(this.enemySelfDef>0?1.35:1);if(skill.armorPierce)ed*=1-skill.armorPierce;
+        let dmg=Math.max(2,Math.round(d.atk*(skill.mult||1)*(.92+Math.random()*.16)*(crit?d.critMult:1)-ed*.55));
+        if(e.passive.name==='Thick Carapace')dmg=Math.max(2,Math.round(dmg*.88));
+        if(this.enemyShield>0){const a=Math.min(this.enemyShield,dmg);this.enemyShield-=a;dmg-=a;}
+        e.hp=Math.max(0,e.hp-dmg);this.enemyAnim='hit';this.enemyAnimT=0;AudioFX.hit(crit);
+        if(crit||isCharged)this.shake=.25;
+        this.spawnBurst(.73,.52,skill.fx||(h.heroClass==='melee'?'slash':'arcane'),crit?'#ffd452':'#7be3ff');
+        this.addPopup(.73,.40-i*.06,crit?`CRIT! ${dmg}`:`${dmg}`,crit?'#ffd452':'#fff');
+        this.log(`${skill.name} deals ${dmg}${crit?' CRIT':''} dmg!`,crit?'#ffd452':'#f1eadc');
+        if(!isCharged)Dungeon.charge=Math.min(10,Dungeon.charge+(crit?2:1));
+        const ls=d.lifesteal+(skill.lifesteal||0);if(ls>0&&dmg>0)h.hp=Math.min(d.maxHp,h.hp+Math.max(1,Math.round(dmg*ls)));
+        if(skill.debuffDef)this.enemyDefDown=2;
+        if(skill.burn||(d.burnChance&&Math.random()<d.burnChance)||(crit&&h.passive.id==='rp3'))this.enemyBurn=Math.max(this.enemyBurn,2);
+        if(e.passive.name==='Thorns Mail'&&h.heroClass==='melee'&&dmg>0){const rf=Math.max(1,Math.round(dmg*.10));h.hp=Math.max(1,h.hp-rf);this.log(`Thorns reflects ${rf}!`,'#ff9c7a');}
+        if(hits>1)await this.wait(130);
+      }
+      if(skill.shieldPct){const sh=Math.round(d.maxHp*skill.shieldPct);this.heroShield+=sh;this.log(`+${sh} Shield!`,'#7be3ff');}
+      if(skill.healPct){const hl=Math.round(d.maxHp*skill.healPct);h.hp=Math.min(d.maxHp,h.hp+hl);this.addPopup(.27,.42,`+${hl}`,'#59e388');}
+      this.heroOffsetX=0;this.heroAnim='idle';await this.wait(180);this.enemyAnim='idle';this.updateUI();
+      if(e.hp<=0){this.handleVictory();return;}
+      if(isCharged){this.log('⚡ Charged skill used no turn!','#3ec6ff');this.busy=false;this.updateUI();return;}
+      await this.runEnemyTurn();
+    }catch(err){console.error(err);this.heroOffsetX=0;this.heroAnim='idle';this.enemyAnim='idle';this.busy=false;this.updateUI();}
+  },
+  async useHealingItem(it){
+    if(this.busy)return;const h=getActiveHero(),d=this.heroDerived;this.busy=true;
+    try{AudioFX.heal();h.hp=Math.min(d.maxHp,h.hp+it.heal);if((it.qty||1)>1)it.qty--;else state.inventory=state.inventory.filter(x=>x.id!==it.id);
+      this.spawnBurst(.27,.54,'nova','#59e388');this.addPopup(.27,.42,`+${it.heal} HP`,'#59e388');this.log(`Used ${it.name} (+${it.heal} HP).`,'#59e388');
+      this.updateUI();await this.wait(300);await this.runEnemyTurn();
+    }catch(err){console.error(err);this.busy=false;this.updateUI();}
+  },
+  async runEnemyTurn(){
+    const h=getActiveHero(),d=this.heroDerived,e=this.enemy;
+    try{
+      if(this.enemyBurn>0){const dot=Math.max(3,Math.round(e.maxHp*.07));e.hp=Math.max(0,e.hp-dot);this.enemyBurn--;this.addPopup(.73,.40,`-${dot} 🔥`,'#ff8c42');this.log(`${e.name} takes ${dot} Burn!`,'#ff8c42');this.updateUI();await this.wait(220);if(e.hp<=0){this.handleVictory();return;}}
+      if(this.enemyDefDown>0)this.enemyDefDown--;if(this.enemySelfDef>0)this.enemySelfDef--;
+      const sk=pick(e.skills);this.enemyAnim='walk';this.enemyOffsetX=-90;await this.wait(150);
+      this.enemyAnim='skill';this.enemyAnimT=0;if(e.kind==='elemental')this.projectiles.push({x:.72,y:.52,tx:.28,ty:.54,progress:0,kind:'arcane'});await this.wait(220);
+      if(Math.random()*100<d.evade){this.addPopup(.27,.42,'EVADED!','#69e88c');this.log(`Evaded ${sk.name}!`,'#69e88c');}
+      else{
+        let atk=e.atk;if(e.passive.name==='Brutal Ferocity')atk*=1.15;if(e.passive.name==='Bloodied Rage'&&e.hp<e.maxHp*.5)atk*=1.25;if(e.passive.name==='Unstable Core'&&e.hp<e.maxHp*.5)atk*=1.20;
+        let dmg=Math.max(1,Math.round(Math.max(2,atk*sk.mult*(.9+Math.random()*.2)-d.def*(this.heroDefDown>0?.75:1)*.5)*(1-d.dmgRed)));
+        if(this.heroShield>0){const a=Math.min(this.heroShield,dmg);this.heroShield-=a;dmg-=a;}
+        h.hp=Math.max(0,h.hp-dmg);this.heroAnim='hit';this.heroAnimT=0;AudioFX.hit(false);this.spawnBurst(.27,.54,'slash','#ff5c6c');this.addPopup(.27,.42,`-${dmg}`,'#ff5c6c');this.log(`${e.name} uses ${sk.name} for ${dmg} dmg!`,'#ff7b89');
+        if(sk.effect==='defDown')this.heroDefDown=2;if(sk.effect==='selfDef')this.enemySelfDef=2;
+        if(sk.effect==='burn'||sk.effect==='bleed'||(e.passive.name==='Searing Aura'&&Math.random()<.25))this.heroBurn=2;
+        if((sk.effect==='drain'||e.passive.name==='Mana Siphon')&&dmg>0)e.hp=Math.min(e.maxHp,e.hp+Math.max(2,Math.round(dmg*.25)));
+      }
+      this.enemyOffsetX=0;this.enemyAnim='idle';await this.wait(180);this.heroAnim='idle';
+      if(this.heroBurn>0&&h.hp>0){const b=Math.max(2,Math.round(d.maxHp*.04));h.hp=Math.max(0,h.hp-b);this.heroBurn--;this.log(`Burn deals ${b} dmg.`,'#ff9c7a');}
+      if(this.heroDefDown>0)this.heroDefDown--;this.updateUI();if(h.hp<=0){this.handleDefeat();return;}
+    }catch(err){console.error(err);}
+    finally{this.enemyOffsetX=0;this.heroAnim='idle';this.enemyAnim='idle';if(e.hp>0&&h.hp>0){this.busy=false;this.updateUI();}}
+  },
+  flee(){
+    if(this.busy||this.enemy.rank!=='mob')return;AudioFX.click();
+    if(Math.random()<.65)Dungeon.resumeAfterCombat(`Fled from ${this.enemy.name}.`);
+    else{this.log('Failed to escape!','#ff7b89');this.busy=true;this.runEnemyTurn();}
+  },
+  handleVictory(){
+    const h=getActiveHero(),e=this.enemy,d=this.heroDerived;
+    if(e.isRecruitDuel){
+      const dg=e.recruitDungeon,rec=createRecruitedHeroAtLv1(dg);
+      if(!state.recruitedIds.includes(rec.id))state.recruitedIds.push(rec.id);
+      state.heroes[rec.id]=rec;syncGold(h.gold+e.gold);saveGame();
+      Modal.open({title:`🏆 ${dg.recruit.name} RECRUITED!`,narrow:true,locked:true,
+        bodyHTML:`<div class="body-text" style="color:var(--text-main);">You defeated <b>${e.name}</b>!<br><br><b>${dg.recruit.name}</b> (${dg.recruit.title}) joins your roster at <b>Level 1</b> with Passive <b>${dg.recruit.passive.name}</b> and Skill <b>${dg.recruit.skill.name}</b>!</div>`,
+        footHTML:`<button id="rec-ok" class="primary">Return to Title</button>`,
+        onOpen:(b,f)=>{f.querySelector('#rec-ok').onclick=()=>{AudioFX.levelUp();Modal.forceClose();Screens.show('title');renderTitleScreen();openChooseCharacterModal();};}
+      });
+      return;
+    }
+    const fl=Dungeon.floorIdx+1,dg=Dungeon.dungeon;AudioFX.loot();
+    Dungeon.monsters=Dungeon.monsters.filter(m=>m.id!==e.id);
+    if(d.postHeal>0)h.hp=Math.min(d.maxHp,h.hp+Math.round(d.maxHp*d.postHeal));
+    const gg=Math.round(e.gold*(1+h.stats.luk*.03+(h.isLuckChosen?.15:0)));syncGold(h.gold+gg);
+    const drops=[];
+    if(Math.random()*100<(e.rank==='mob'?42+h.stats.luk*1.1:85)){const p=generateHealingItem(fl,h.level);addItemToInventory(p);drops.push(p);}
+    const eqc=e.rank==='boss'?100:e.rank==='miniBoss'?85:Math.min(42,16+h.stats.luk*1.15+(h.isLuckChosen?10:0));
+    if(Math.random()*100<eqc){const mr=e.rank==='boss'?2:e.rank==='miniBoss'?1:0;const gr=Math.random()<.58?generateWeapon(fl,h.level,h.heroClass,h.stats.luk,h.isLuckChosen,mr):generateArmor(fl,h.level,h.stats.luk,h.isLuckChosen,mr);addItemToInventory(gr);drops.push(gr);}
+    let lvUp=0;h.xp+=e.xp;
+    while(h.xp>=h.xpNext){h.xp-=h.xpNext;h.level++;h.totalLevelUps++;h.unspentPoints+=5;if(h.totalLevelUps%3===0)h.pendingSkillDrafts++;h.xpNext=xpForNextLevel(h.level);lvUp++;}
+    if(lvUp>0){AudioFX.levelUp();h.hp=Math.min(computeHeroDerived(h,Dungeon.floorBuff).maxHp,h.hp+Math.round(d.maxHp*.25));}
+    saveGame();
+    const isBoss=e.rank==='boss';
+    Modal.open({title:isBoss?`🏆 ${dg.name.toUpperCase()} CONQUERED!`:`Victory over ${e.name}!`,narrow:true,locked:true,
+      bodyHTML:`<div style="display:flex;justify-content:space-between;font-size:14px;"><span>XP: <b style="color:var(--xp-purple);">+${e.xp}</b></span><span>Gold: <b style="color:var(--gold);">+${gg}g</b></span></div>
+        ${lvUp>0?`<div class="passive-box"><div class="label">LEVEL UP! (Lv.${h.level})</div><div class="desc">+${lvUp*5} Stat Points!${h.pendingSkillDrafts>0?' + 3-of-18 Skill Draft!':''}</div></div>`:''}
+        <div><strong style="font-size:12px;color:var(--text-muted);">LOOT:</strong>${drops.length===0?'<div class="body-text">None.</div>':drops.map(it=>`<div class="card" style="margin-top:6px;"><strong class="${it.rarityCls}" style="font-size:13px;">${it.name}</strong><div class="body-text">${it.desc}</div></div>`).join('')}</div>`,
+      footHTML:`<button id="vic-next" class="primary">Continue</button>`,
+      onOpen:(b,f)=>{f.querySelector('#vic-next').onclick=()=>{
+        AudioFX.click();Modal.forceClose();
+        const res=()=>{
+          if(isBoss){
+            if(!state.clearedDungeons.includes(dg.id))state.clearedDungeons.push(dg.id);
+            const nw=!state.unlockedRecruits.includes(dg.id);if(nw)state.unlockedRecruits.push(dg.id);
+            syncGold(h.gold+150);saveGame();
+            Modal.open({title:`📖 Story Update — ${dg.name} Cleared!`,narrow:true,locked:true,
+              bodyHTML:`<div class="passive-box"><div class="label">CHRONICLE PROGRESS</div><div class="desc">${dg.storyOut}</div></div><div class="body-text" style="color:var(--text-main);">Bonus: <b style="color:var(--gold);">+150g</b>!<br>${nw?`Unlocked Guardian in Choose Character: <b style="color:var(--charge-cyan);">${dg.recruit.name}</b>!`:''}</div>`,
+              footHTML:`<button id="win-camp" class="primary">Return to Title</button>`,
+              onOpen:(wb,wf)=>{wf.querySelector('#win-camp').onclick=()=>{Modal.forceClose();Screens.show('title');renderTitleScreen();};}
+            });
+          }else Dungeon.resumeAfterCombat(`Defeated ${e.name}!`);
+        };
+        const nxt=()=>h.pendingSkillDrafts>0?openSkillDraftModal(res):res();
+        if(h.unspentPoints>0)openStatDistributionModal(nxt);else nxt();
+      };}
+    });
+  },
+  handleDefeat(){
+    const h=getActiveHero();
+    if(this.enemy?.isRecruitDuel){
+      h.hp=computeHeroDerived(h).maxHp;saveGame();
+      Modal.open({title:'Duel Lost!',narrow:true,locked:true,bodyHTML:`<div class="body-text" style="color:var(--text-main);"><b>${this.enemy.name}</b> bested you! Train and challenge again.</div>`,footHTML:`<button id="dc" class="primary">Title Screen</button>`,onOpen:(b,f)=>{f.querySelector('#dc').onclick=()=>{Modal.forceClose();Screens.show('title');renderTitleScreen();};}});
+      return;
+    }
+    const lg=Math.floor(h.gold*.25);syncGold(h.gold-lg);h.hp=computeHeroDerived(h).maxHp;saveGame();
+    Modal.open({title:'💀 Fallen in Battle',narrow:true,locked:true,bodyHTML:`<div class="body-text" style="color:var(--text-main);"><b>${h.name}</b> retreated to camp (lost ${lg}g). Hero & inventory remain intact.</div>`,footHTML:`<button id="dc" class="primary">Title Screen</button>`,onOpen:(b,f)=>{f.querySelector('#dc').onclick=()=>{AudioFX.click();Modal.forceClose();Screens.show('title');renderTitleScreen();};}});
+  },
+  wait(ms){return new Promise(r=>setTimeout(r,ms));},
+  render(dt){
+    if(Screens.active!=='combat'||!this.enemy)return;
+    const cv=document.getElementById('combat-canvas');if(!cv||cv.clientWidth<=0||cv.clientHeight<=0)return;
+    if(cv.width!==cv.clientWidth||cv.height!==cv.clientHeight){cv.width=cv.clientWidth;cv.height=cv.clientHeight;}
+    const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,dg=Dungeon.dungeon,h=getActiveHero();
+    ctx.save();if(this.shake>0){this.shake-=dt;ctx.translate((Math.random()-.5)*10,(Math.random()-.5)*8);}
+    const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#120e21');bg.addColorStop(.62,dg.wall);bg.addColorStop(.63,dg.floorA);bg.addColorStop(1,'#09080f');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;
+    for(let i=1;i<=5;i++){const y=H*.63+i*((H*.37)/5);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+    const hs=Math.min(110,H*.42),es=hs*(this.enemy.rank==='boss'?1.38:this.enemy.rank==='miniBoss'?1.18:1);
+    const hx=W*.25-hs/2+this.heroOffsetX,hy=H*.72-hs,ex=W*.75-es/2+this.enemyOffsetX,ey=H*.72-es;
+    ctx.fillStyle='rgba(0,0,0,.45)';
+    ctx.beginPath();ctx.ellipse(hx+hs/2,H*.73,hs*.36,10,0,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(ex+es/2,H*.73,es*.36,12,0,0,Math.PI*2);ctx.fill();
+
+    if(this.castingAura>0){
+      this.castingAura-=dt;ctx.save();ctx.strokeStyle='#6ed4ff';ctx.lineWidth=3;
+      ctx.beginPath();ctx.ellipse(hx+hs/2,H*.73,hs*.55,16,0,0,Math.PI*2);ctx.stroke();
+      ctx.strokeStyle='rgba(168,107,255,.6)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(hx+hs/2,hy+hs*.45,hs*.65*(1-this.castingAura*.4),0,Math.PI*2);ctx.stroke();ctx.restore();
+    }
+    this.heroAnimT+=dt*(this.heroAnim==='idle'?5:11);this.enemyAnimT+=dt*(this.enemyAnim==='idle'?5:11);
+    SpriteEngine.drawFrame(ctx,h.sprite,this.heroAnim,this.heroAnimT,hx,hy,hs,false,h.weapon);
+    SpriteEngine.drawFrame(ctx,this.enemy.sprite,this.enemyAnim,this.enemyAnimT,ex,ey,es,true);
+
+    for(let i=this.projectiles.length-1;i>=0;i--){
+      const p=this.projectiles[i];p.progress+=dt*4.6;if(p.progress>=1){this.projectiles.splice(i,1);continue;}
+      const px=(p.x+(p.tx-p.x)*p.progress)*W,py=(p.y+(p.ty-p.y)*p.progress)*H;ctx.save();
+      if(p.kind==='arrow'||p.kind==='bolt'){ctx.fillStyle='#fff';ctx.fillRect(px-12,py-2,24,4);ctx.fillStyle=p.kind==='arrow'?'#9cff85':'#ffd452';ctx.fillRect(px+8,py-4,7,8);}
+      else if(p.kind==='bullet'){ctx.fillStyle='#ffd452';ctx.fillRect(px-10,py-2,16,4);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px+6,py,4,0,Math.PI*2);ctx.fill();}
+      else if(p.kind==='knife'){ctx.translate(px,py);ctx.rotate(p.progress*18);ctx.fillStyle='#d8e3f0';ctx.fillRect(-8,-3,16,6);}
+      else if(p.kind==='wave'){ctx.strokeStyle='#6ec4ff';ctx.lineWidth=5;ctx.beginPath();ctx.arc(px,py,24,-1.1,1.1);ctx.stroke();}
+      else if(p.kind==='beam'){ctx.strokeStyle='#7be3ff';ctx.lineWidth=14;ctx.beginPath();ctx.moveTo(p.x*W,p.y*H);ctx.lineTo(p.tx*W,p.ty*H);ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.stroke();}
+      else{ctx.fillStyle=p.kind==='fire'?'#ff6b35':'#6ed4ff';ctx.beginPath();ctx.arc(px,py,11,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);ctx.fill();}
+      ctx.restore();
+    }
+    for(let i=this.fxBursts.length-1;i>=0;i--){
+      const fx=this.fxBursts[i];fx.life-=dt*3.2;if(fx.life<=0){this.fxBursts.splice(i,1);continue;}
+      const fxX=fx.x*W,fxY=fx.y*H,pr=1-fx.life;ctx.save();ctx.globalAlpha=fx.life;
+      if(fx.type==='slash'||fx.type==='whirl'){
+        ctx.strokeStyle=fx.color;ctx.lineWidth=6;ctx.beginPath();ctx.arc(fxX,fxY,32+pr*26,-.8,1.4);ctx.stroke();
+        if(fx.type==='whirl'){ctx.beginPath();ctx.arc(fxX,fxY,42+pr*34,1.6,4.2);ctx.stroke();}
+      }else{
+        ctx.strokeStyle=fx.color;ctx.lineWidth=4;ctx.beginPath();ctx.arc(fxX,fxY,14+pr*44,0,Math.PI*2);ctx.stroke();
+        ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(fxX,fxY,10*(1-pr),0,Math.PI*2);ctx.fill();
+      }
+      ctx.restore();
+    }
+    ctx.font='bold 18px "Press Start 2P"';ctx.textAlign='center';
+    for(let i=this.popups.length-1;i>=0;i--){
+      const pop=this.popups[i];pop.life-=dt*1.1;pop.y-=dt*.08;if(pop.life<=0){this.popups.splice(i,1);continue;}
+      ctx.globalAlpha=Math.min(1,pop.life*1.4);ctx.fillStyle='#000';ctx.fillText(pop.text,pop.x*W+2,pop.y*H+2);ctx.fillStyle=pop.color;ctx.fillText(pop.text,pop.x*W,pop.y*H);ctx.globalAlpha=1;
+    }
+    ctx.restore();
+  }
+};
+
+/* 10. TITLE SCREEN, DIFFICULTY, FILE SAVE EXPORT/IMPORT & CONTROLS */
+function renderTitleScreen(){
+  const h=getActiveHero();if(!h)return;const d=computeHeroDerived(h),df=getDiffStats();
+  document.getElementById('p-name').textContent=h.name;
+  document.getElementById('p-title-role').textContent=h.titleRole||'Wanderer';
+  const cb=document.getElementById('p-class-badge');cb.textContent=CLASS_INFO[h.heroClass].name;cb.className=`badge ${CLASS_INFO[h.heroClass].badge}`;
+  document.getElementById('p-luck-badge').style.display=h.isLuckChosen?'inline-block':'none';
+  document.getElementById('p-level').textContent=h.level;document.getElementById('p-gold').textContent=h.gold;
+  document.getElementById('p-xp-text').textContent=`${h.xp} / ${h.xpNext}`;
+  document.getElementById('p-xp-bar').style.width=`${Math.min(100,(h.xp/h.xpNext)*100)}%`;
+  document.getElementById('p-str').textContent=d.effectiveStats.str;document.getElementById('p-dex').textContent=d.effectiveStats.dex;
+  document.getElementById('p-int').textContent=d.effectiveStats.int;document.getElementById('p-luk').textContent=d.effectiveStats.luk;
+  document.getElementById('p-hp').textContent=`${h.hp}/${d.maxHp}`;document.getElementById('p-atk').textContent=d.atk;document.getElementById('p-def').textContent=d.def;
+  document.getElementById('p-crit').textContent=`${d.crit}%`;document.getElementById('p-range').textContent=`${d.range}t`;
+  document.getElementById('p-skills-count').textContent=h.skills.length+(h.extraPassives?.length||0);
+  document.getElementById('p-passive-name').textContent=`Passive: ${h.passive.name}`;document.getElementById('p-passive-desc').textContent=h.passive.desc;
+  document.getElementById('p-weapon').innerHTML=h.weapon?`<span class="${h.weapon.rarityCls}">${h.weapon.name}</span>`:'None';
+  document.getElementById('p-armor').innerHTML=h.armor?`<span class="${h.armor.rarityCls}">${h.armor.name}</span>`:'None';
+  document.getElementById('inv-count-sub').textContent=`${state.inventory.reduce((s,i)=>s+(i.qty||1),0)} items`;
+  document.getElementById('roster-sub').textContent=`${1+state.recruitedIds.length} / 12 Recruited`;
+  document.getElementById('diff-slider').value=df.level;
+  document.getElementById('diff-val').textContent=`${df.level} / 10`;
+  document.getElementById('diff-label').textContent=`${df.label} (${df.enemyHpMult}x)`;
+  document.getElementById('diff-desc').textContent=`Enemy HP ${df.enemyHpMult}x • ATK ${df.enemyAtkMult}x • Loot/XP ${df.rewardMult}x`;
+  const ps=document.getElementById('btn-pending-stats');ps.style.display=h.unspentPoints>0?'block':'none';ps.textContent=`Distribute ${h.unspentPoints} Stat Points`;
+  document.getElementById('btn-pending-draft').style.display=h.pendingSkillDrafts>0?'block':'none';
+}
+
+function openHeroSkillsModal(){
+  const h=getActiveHero(),d=computeHeroDerived(h,Dungeon.floorBuff);
+  Modal.open({title:`${h.name}'s Skills & Passives`,
+    bodyHTML:`<div class="passive-box"><div class="label">INNATE PASSIVE: ${h.passive.name}</div><div class="desc">${h.passive.desc}</div></div>
+      ${(h.extraPassives||[]).length?`<div><strong style="font-size:12px;color:var(--gold);">LEARNED PASSIVES</strong></div><div class="grid-2">${h.extraPassives.map(p=>`<div class="card"><strong>${p.name}</strong><div class="body-text">${p.desc}</div></div>`).join('')}</div>`:''}
+      <div><strong style="font-size:12px;color:var(--gold);">COMBAT SKILLS (${h.skills.length})</strong></div>
+      <div class="grid-2">${h.skills.map(s=>`<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${s.name}</strong><span class="badge" style="color:${s.type==='charged'?'#3ec6ff':'#ff9c7a'};">${s.type==='charged'?`CHARGED ⚡${Math.max(5,s.cost-d.chargeDiscount)}`:'NORMAL'}</span></div><div class="body-text">${s.desc}</div></div>`).join('')}</div>`,
+    footHTML:`<button id="sk-close">Close</button>`,onOpen:(b,f)=>{f.querySelector('#sk-close').onclick=()=>Modal.close();}
+  });
+}
+
+document.getElementById('btn-explore').onclick=()=>{AudioFX.click();openExploreDungeonSelectModal();};
+document.getElementById('btn-equipment').onclick=()=>{AudioFX.click();openEquipmentInventoryModal(false);};
+document.getElementById('btn-characters').onclick=()=>{AudioFX.click();openChooseCharacterModal();};
+document.getElementById('btn-store').onclick=()=>{AudioFX.click();openStoreModal();};
+document.getElementById('btn-changelog').onclick=()=>{AudioFX.click();openChangelogModal();};
+document.getElementById('btn-pending-stats').onclick=()=>{AudioFX.click();openStatDistributionModal();};
+document.getElementById('btn-pending-draft').onclick=()=>{AudioFX.click();openSkillDraftModal();};
+document.getElementById('btn-new-hero').onclick=()=>{AudioFX.click();openCharacterCreationModal(true);};
+document.getElementById('btn-sound').onclick=(e)=>{AudioFX.enabled=!AudioFX.enabled;e.target.textContent=AudioFX.enabled?'🔊 SFX: ON':'🔇 SFX: OFF';};
+document.getElementById('diff-slider').oninput=(e)=>{state.difficulty=Number(e.target.value);saveGame();renderTitleScreen();};
+
+document.getElementById('btn-export').onclick=()=>{
+  AudioFX.click();const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='abyssal_crypt_save.json';a.click();URL.revokeObjectURL(a.href);
+};
+document.getElementById('btn-import').onclick=()=>{AudioFX.click();document.getElementById('import-file').click();};
+document.getElementById('import-file').onchange=(e)=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=(ev)=>{
+    try{const p=JSON.parse(ev.target.result);if(p&&p.heroes&&p.activeHeroId){state=p;saveGame();renderTitleScreen();AudioFX.levelUp();alert('Save imported successfully!');}else alert('Invalid save file.');}
+    catch(err){alert('Could not parse save file.');}
+  };
+  rd.readAsText(f);e.target.value='';
+};
+
+document.getElementById('btn-exp-inv').onclick=()=>{AudioFX.click();openEquipmentInventoryModal(true);};
+document.getElementById('btn-exp-skills').onclick=()=>{AudioFX.click();openHeroSkillsModal();};
+document.getElementById('btn-exp-range').onclick=()=>{if(Dungeon.selectedTarget)Dungeon.launchExplorationAttack(Dungeon.selectedTarget);};
+document.getElementById('btn-exp-camp').onclick=()=>{AudioFX.click();Dungeon.paused=true;const h=getActiveHero();h.hp=computeHeroDerived(h).maxHp;saveGame();Screens.show('title');renderTitleScreen();};
+document.getElementById('explore-canvas').addEventListener('click',(e)=>Dungeon.handleCanvasClick(e));
+document.querySelectorAll('.dpad button').forEach(b=>b.onclick=()=>{const[dx,dy]=b.dataset.dir.split(',').map(Number);Dungeon.pathQueue=[];Dungeon.tryMove(dx,dy);});
+document.getElementById('tab-normal').onclick=()=>{AudioFX.click();Combat.tab='normal';Combat.updateUI();};
+document.getElementById('tab-charged').onclick=()=>{AudioFX.click();Combat.tab='charged';Combat.updateUI();};
+document.getElementById('tab-heal').onclick=()=>{AudioFX.click();Combat.tab='heal';Combat.updateUI();};
+document.getElementById('btn-flee').onclick=()=>Combat.flee();
+
+window.addEventListener('keydown',e=>{Dungeon.keys[e.code]=true;if(Screens.active==='explore'&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();});
+window.addEventListener('keyup',e=>{Dungeon.keys[e.code]=false;});
+window.addEventListener('blur',()=>{Dungeon.keys={};});
+
+/* 11. MAIN LOOP & BOOTSTRAP */
+let prevTime=performance.now();
+function gameLoop(now){
+  requestAnimationFrame(gameLoop);
+  try{
+    const dt=Math.min(.05,Math.max(.001,(now-prevTime)/1000));prevTime=now;const t=now/1000;
+    const h=getActiveHero();
+    if(Screens.active==='title'&&h){
+      const cv=document.getElementById('title-hero-canvas'),ctx=cv.getContext('2d');
+      ctx.clearRect(0,0,cv.width,cv.height);
+      SpriteEngine.drawFrame(ctx,h.sprite,'idle',t*5,6,6,64,false,h.weapon);
+    }else if(Screens.active==='explore')Dungeon.update(dt);
+    else if(Screens.active==='combat')Combat.render(dt);
+  }catch(err){console.error(err);}
+}
+
+if(loadGame()){
+  renderTitleScreen();
+  const h=getActiveHero();
+  if(h?.unspentPoints>0)openStatDistributionModal();
+  else if(h?.pendingSkillDrafts>0)openSkillDraftModal();
+}else openCharacterCreationModal(false);
+
+requestAnimationFrame(gameLoop);
+})();
+</script>
+</body>
+</html>
